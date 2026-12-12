@@ -1,251 +1,769 @@
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Junior</title>
-    <meta name="description" content="Small apps by Junior: Deskbit, Portbit, Masu and Mokhwan, plus where to find me." />
-    <meta name="theme-color" content="#e8d5b9" />
-    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
-    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
-    <!-- link previews -->
-    <meta property="og:type" content="website" />
-    <meta property="og:title" content="Junior: things I make" />
-    <meta property="og:description" content="Deskbit, Portbit, Masu and Mokhwan: small apps by Junior." />
-    <meta property="og:url" content="https://jrchanakarn.github.io/" />
-    <meta property="og:image" content="https://jrchanakarn.github.io/og.png" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <script>
-      // ?lang=th in the link, or the last choice; English otherwise. Runs before paint so nothing flips.
-      (function () {
-        var asked = new URLSearchParams(location.search).get("lang");
-        var stored = null;
-        try {
-          stored = localStorage.getItem("jr.lang");
-        } catch (e) {
-          // private window: English unless the link asks
-        }
-        var lang = asked || stored;
-        if (lang === "en" || lang === "th") document.documentElement.lang = lang;
-      })();
-    </script>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=IBM+Plex+Sans+Thai:wght@400;600&display=swap" rel="stylesheet" />
-    <style>
-      :root {
-        --espresso: #2e1f17;
-        --espresso-soft: #4a3527;
-        --ink-soft: #5e4636;
-        --oak: #a86b3c;
-        --oak-dark: #7a4a28;
-        --wall: #e8d5b9;
-        --wall-line: #e3cdaf;
-        --label: #f2e4cf;
-        --sign: #ffd98a;
-        --cream-text: #d9c4a6;
-      }
-      * { box-sizing: border-box; }
-      html[lang="en"] [data-lang="th"],
-      html[lang="th"] [data-lang="en"] { display: none; }
-      body {
-        margin: 0;
-        min-height: 100vh;
-        background: repeating-linear-gradient(90deg, var(--wall) 0 46px, var(--wall-line) 46px 48px);
-        color: var(--espresso);
-        font-family: "IBM Plex Sans Thai", system-ui, sans-serif;
-      }
-      a { color: inherit; }
-      img { display: block; max-width: 100%; }
-      :focus-visible { outline: 3px solid var(--espresso); outline-offset: 4px; }
+<!DOCTYPE html><html lang="en" data-h="h1" data-c="c2" data-s="s0"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0A0B0D">
+<meta name="robots" content="noindex,nofollow,noarchive"><meta name="googlebot" content="noindex,nofollow"><title>Chanakarn Prasansuk (Junior) · Full-stack developer and AI engineer</title>
+<meta name="description" content="Junior, full-stack developer and AI engineer: 20 live sites, including AI search for Thai PBS Verify, plus MyTCAS and BBAir.">
+<link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml"><link rel="icon" href="assets/brand/favicon-32.png" sizes="32x32"><link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png"><meta name="theme-color" content="#0A0B0D"><meta property="og:type" content="website"><meta property="og:title" content="Junior · Full-stack developer and AI engineer"><meta property="og:description" content="20 live sites. Thai PBS Verify, MyTCAS, Policy Watch, BBAir, The Cloud."><meta property="og:image" content="https://jrchanakarn.github.io/assets/brand/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:url" content="https://jrchanakarn.github.io/"><meta name="twitter:card" content="summary_large_image"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500&family=Bai+Jamjuree:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"><style>
+:root{--bg:#F2EEE6;--card:#FBF9F4;--fg:#15120E;--fgr:21,18,14;--mut:#6B6257;--line:rgba(21,18,14,.14);--a1:#8A5A2B;--a1r:138,90,43;--ink2:#5A3A1C;--y:#E4D5B7;--yr:228,213,183;--ony:#15120E;--kraft:#E9E3D7;--bp:#EEE7DA;--bp2:#F0E6D2;--a2:#9E3F27;--ok:#2F6B4F;--bad:#A23B2A;--warn:#B7862D;--stage:#FBF9F4;--sfg:#15120E;--glow:rgba(138,90,43,.0);--serif:"Instrument Serif","Noto Serif Thai",serif;--sans:"Inter Tight","IBM Plex Sans Thai",system-ui,sans-serif;--thh:"Noto Serif Thai",serif;--thb:"IBM Plex Sans Thai",sans-serif;--hw:400;--thw:500;--mono:"JetBrains Mono",ui-monospace,monospace;--ease:cubic-bezier(.2,.7,.2,1)}
+html[data-tone=emerald]{--bg:#0D211B;--card:#122C25;--fg:#EEE7D7;--fgr:238,231,215;--mut:#A3B1A6;--line:rgba(238,231,215,.16);--a1:#CDAE72;--a1r:205,174,114;--ink2:#F1DDB0;--y:#CDAE72;--yr:205,174,114;--ony:#0D211B;--kraft:#163A31;--bp:#10261F;--bp2:#163A31;--a2:#E39A72;--ok:#7CC6A0;--bad:#E58872;--warn:#E3C06F;--stage:#122C25;--sfg:#EEE7D7;--glow:rgba(205,174,114,.10)}
+html[data-tone=midnight]{--bg:#0B0E17;--card:#121725;--fg:#ECE7DE;--fgr:236,231,222;--mut:#9C9FAD;--line:rgba(236,231,222,.15);--a1:#C9A46A;--a1r:201,164,106;--ink2:#EBD7AE;--y:#C9A46A;--yr:201,164,106;--ony:#0B0E17;--kraft:#191F31;--bp:#0F1320;--bp2:#191F31;--a2:#E0936A;--ok:#7FC4A4;--bad:#E3876F;--warn:#E2BF73;--stage:#121725;--sfg:#ECE7DE;--glow:rgba(201,164,106,.10)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-font-smoothing:antialiased;overflow-x:clip}
+html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}
+html[lang=en] .th,html[lang=th] .en{display:none!important}
+body{background:var(--bg);color:var(--fg);font:400 17px/1.6 var(--sans);overflow-x:clip;transition:background .6s,color .6s}
+html[lang=th] body{font-family:var(--thb);line-height:1.75}
+a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;cursor:pointer}
+img{display:block;max-width:100%}
+::selection{background:var(--a1);color:var(--bg)}
+:focus-visible{outline:2px solid var(--a1);outline-offset:3px}
+.wrap{width:min(1320px,100% - 64px);margin:0 auto}
+.k{font:500 11px var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--a1);display:flex;align-items:center;gap:14px}
+.k:before{content:"";width:36px;height:1px;background:currentColor}
+html[lang=th] .k{font:500 13px var(--thb);letter-spacing:.04em}
+h1,h2,h3{font-family:var(--serif);font-weight:var(--hw)}
+html[lang=th] h1,html[lang=th] h2,html[lang=th] h3{font-family:var(--thh);font-weight:var(--thw)}
+em{font-style:italic;color:var(--a1)}html[lang=th] em{font-style:normal}
+.mut{color:var(--mut)}
+/* nav */
+.nav{position:fixed;top:16px;left:50%;transform:translateX(-50%);z-index:50;width:min(1320px,100% - 32px);display:flex;align-items:center;justify-content:space-between;gap:14px;
+ padding:10px 12px 10px 24px;border:1px solid var(--line);border-radius:99px;background:color-mix(in srgb,var(--bg) 80%,transparent);-webkit-backdrop-filter:blur(16px) saturate(1.2);backdrop-filter:blur(16px) saturate(1.2);transition:transform .5s var(--ease)}
+.nav.hide{transform:translate(-50%,-140%)}
+.me{font:var(--hw) 24px var(--serif);line-height:1}.me small{font:500 10px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin-left:10px}
+.nl{display:flex;gap:26px}.nl a{font:500 13px var(--sans);opacity:.7;transition:opacity .3s}.nl a:hover{opacity:1}
+.nr{display:flex;align-items:center;gap:10px}
+.tones{display:flex;gap:7px;align-items:center;margin-right:6px}
+.tones button{width:18px;height:18px;border-radius:50%;border:1px solid var(--line);padding:0;transition:transform .3s}
+.tones button:hover{transform:scale(1.15)}.tones button[aria-pressed=true]{outline:1px solid var(--fg);outline-offset:3px}
+.tones [data-t=ivory]{background:linear-gradient(135deg,#F2EEE6 50%,#8A5A2B 50%)}.tones [data-t=emerald]{background:linear-gradient(135deg,#0D211B 50%,#CDAE72 50%)}.tones [data-t=midnight]{background:linear-gradient(135deg,#0B0E17 50%,#C9A46A 50%)}
+.lang{border:1px solid var(--line);background:none;border-radius:99px;padding:7px 14px;font:500 12px var(--mono)}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 24px;border-radius:99px;background:var(--fg);color:var(--bg);font:500 15px var(--sans);transition:transform .4s var(--ease),background .3s}
+.btn:hover{transform:translateY(-2px)}.btn i{font-style:normal;transition:transform .4s var(--ease)}.btn:hover i{transform:translateX(4px)}
+.btn.g{background:none;color:var(--fg);border:1px solid var(--fg)}
+.nav .btn{padding:9px 16px;font-size:13px}
+/* hero */
+.hero{min-height:100vh;padding:150px 0 70px;display:grid;align-items:center;position:relative}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.hero h1{font-size:clamp(50px,6.6vw,112px);line-height:.96;letter-spacing:-.035em;margin:26px 0 28px}
+html[lang=th] .hero h1{font-size:clamp(38px,4.6vw,74px);line-height:1.2;letter-spacing:-.01em}
+.hero h1 .ln{display:block;overflow:hidden;padding-bottom:.06em}.hero h1 .ln>span{display:inline-block}
+.hero .sub{font-size:clamp(17px,1.35vw,20px);max-width:36ch;color:var(--mut)}
+.hero .sub b{color:var(--fg);font-weight:500}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:34px}
+.avail{display:inline-flex;align-items:center;gap:10px}.avail i{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 0 rgba(47,107,79,.5);animation:pulse 2.4s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 10px rgba(47,107,79,0)}100%{box-shadow:0 0 0 0 rgba(47,107,79,0)}}
+.deck{position:relative;height:min(560px,62vh);perspective:1400px}
+.deck a{position:absolute;left:50%;top:50%;width:min(420px,30vw);aspect-ratio:16/10.5;margin:calc(min(420px,30vw)*-.33) 0 0 calc(min(420px,30vw)*-.5);border-radius:8px;overflow:hidden;
+ border:1px solid var(--line);background:var(--card);box-shadow:0 40px 80px -40px rgba(0,0,0,.55);transform-style:preserve-3d;will-change:transform}
+.deck img{width:100%;height:100%;object-fit:cover;object-position:top}
+.deck span{position:absolute;left:10px;bottom:10px;font:500 10px var(--mono);letter-spacing:.08em;background:var(--bg);color:var(--fg);padding:4px 8px;border-radius:3px}
+.cue{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);font:500 11px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--mut);display:flex;flex-direction:column;align-items:center;gap:10px}
+.cue:after{content:"";width:1px;height:46px;background:linear-gradient(var(--mut),transparent);animation:drip 2.2s infinite var(--ease)}
+@keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+/* marquee */
+.mq{border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden;padding:22px 0;white-space:nowrap}
+.mq .tr{display:inline-flex;gap:0;will-change:transform}
+.mq b{font:var(--hw) clamp(26px,3vw,44px) var(--serif);padding:0 26px;font-weight:400}.mq b:after{content:"✦";color:var(--a1);font-size:.5em;margin-left:52px;vertical-align:middle}
+/* sections */
+.sec{padding:150px 0 40px}
+.sec h2{font-size:clamp(40px,5vw,82px);line-height:1;letter-spacing:-.025em;margin:22px 0 0;max-width:18ch}
+html[lang=th] .sec h2{font-size:clamp(32px,3.8vw,58px);line-height:1.28;letter-spacing:0}
+.sec .lead{color:var(--mut);max-width:58ch;margin-top:22px;font-size:18px}
+/* wall */
+.wall-top{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap}
+.cats{display:flex;gap:6px;flex-wrap:wrap;margin:46px 0 34px}
+.cats button{background:none;border:1px solid var(--line);border-radius:99px;padding:8px 16px;color:var(--mut);font-size:14px;transition:color .3s,border-color .3s,background .3s;white-space:nowrap}
+.cats button:hover{color:var(--fg);border-color:var(--fg)}.cats button[aria-pressed=true]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.cats sup{font:500 9px var(--mono);margin-left:5px;opacity:.7}
+.wall{display:grid;grid-template-columns:repeat(4,1fr);gap:34px 22px}
+.wc{display:block;position:relative}
+.wc .im{aspect-ratio:16/10.5;overflow:hidden;border-radius:6px;border:1px solid var(--line);background:var(--card);position:relative}
+.wc img{width:100%;height:100%;object-fit:cover;object-position:top;transition:transform 1.2s var(--ease),filter .6s;filter:saturate(.9)}
+.wc:hover img{transform:scale(1.06);filter:none}
+.wc .go{position:absolute;right:10px;top:10px;width:34px;height:34px;border-radius:50%;background:var(--bg);display:grid;place-items:center;opacity:0;transform:scale(.6) rotate(-45deg);transition:.5s var(--ease)}
+.wc:hover .go{opacity:1;transform:none}
+.wc .no{position:absolute;left:10px;top:10px;font:500 10px var(--mono);background:var(--bg);padding:3px 7px;border-radius:3px;letter-spacing:.08em}
+.wc h3{font-size:24px;line-height:1.1;margin-top:14px}html[lang=th] .wc h3{font-size:20px}
+.wc p{font-size:14px;color:var(--mut);margin-top:4px;line-height:1.45}
+.wc .rl{font:500 10.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--a1);margin-top:8px;display:block}
+html[lang=th] .wc .rl{font:500 12.5px var(--thb);letter-spacing:.02em;text-transform:none}
+.wc.feat .im:after{content:attr(data-f);position:absolute;right:10px;bottom:10px;font:500 10px var(--mono);letter-spacing:.1em;text-transform:uppercase;background:var(--a1);color:var(--bg);padding:4px 8px;border-radius:3px}
+.wc.hide{display:none}
+/* case shell */
+.case{padding:140px 0 30px;position:relative}
+.case-h{display:grid;grid-template-columns:auto 1fr;gap:10px 40px;align-items:end;margin-bottom:56px}
+.case-h .num{font:var(--hw) clamp(80px,10vw,170px)/.8 var(--serif);color:var(--a1);grid-row:span 2}
+.case-h h2{font-size:clamp(36px,4.4vw,70px);line-height:1.02;letter-spacing:-.02em}
+html[lang=th] .case-h h2{font-size:clamp(30px,3.4vw,52px);line-height:1.3}
+.case-h .meta{display:flex;gap:10px 26px;flex-wrap:wrap;font-size:14px;color:var(--mut)}
+.case-h .meta b{color:var(--fg);font-weight:500}
+.cols{display:grid;grid-template-columns:1.25fr .75fr;gap:56px;align-items:start}
+.story p{color:var(--mut);margin-bottom:16px}.story p b{color:var(--fg);font-weight:500}
+.facts{list-style:none;border-top:1px solid var(--line)}
+.facts li{padding:16px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:96px 1fr;gap:16px;align-items:baseline}
+.facts .v{font:var(--hw) 34px/1 var(--serif);color:var(--fg)}
+.facts .d{font-size:14.5px;color:var(--mut)}
+.fixes{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:50px}
+.fix{border:1px solid var(--line);border-radius:8px;padding:22px;background:var(--card)}
+.fix .p{font:500 10.5px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--bad)}
+.fix .s{font:500 10.5px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ok);margin-top:14px}
+html[lang=th] .fix .p,html[lang=th] .fix .s{font:500 13px var(--thb);letter-spacing:0;text-transform:none}
+.fix h4{font:var(--hw) 22px/1.2 var(--serif);margin-top:8px}html[lang=th] .fix h4{font:var(--thw) 18px/1.45 var(--thh)}
+.fix p{font-size:14.5px;color:var(--mut);margin-top:6px}
+.sub-h{font:var(--hw) clamp(28px,2.6vw,40px)/1.1 var(--serif);margin:90px 0 26px;display:flex;gap:16px;align-items:baseline}
+html[lang=th] .sub-h{font:var(--thw) clamp(24px,2.2vw,32px)/1.4 var(--thh)}
+.sub-h small{font:500 11px var(--mono);letter-spacing:.16em;color:var(--a1)}
+.hint{font:500 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--mut);margin-top:14px;display:flex;gap:8px;align-items:center}
+html[lang=th] .hint{font:500 13px var(--thb);letter-spacing:0;text-transform:none}
+/* Verify A: Gutenberg-style editor -> REST -> live page */
+.wp{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff;color:#1e1e1e;box-shadow:0 50px 90px -60px rgba(0,0,0,.6);font:400 13px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI","IBM Plex Sans Thai",sans-serif}
+.wp-top{display:flex;align-items:center;gap:6px;height:56px;border-bottom:1px solid #e0e0e0;padding-right:14px}
+.wp-logo{width:56px;height:56px;background:#1e1e1e;color:#fff;display:grid;place-items:center;font:700 22px Georgia,serif;flex:none}
+.wp-ib{width:34px;height:34px;border-radius:2px;border:0;background:none;display:grid;place-items:center;font-size:17px;color:#1e1e1e}
+.wp-ib.pri{background:#3858e9;color:#fff;font-size:20px}.wp-ib.on{background:#1e1e1e;color:#fff}
+.wp-doc{flex:1;display:flex;justify-content:center}.wp-doc span{background:#f0f0f0;border-radius:4px;padding:6px 18px;font-size:13px;color:#1e1e1e}
+.wp-btn{border:1px solid #3858e9;color:#3858e9;background:#fff;border-radius:2px;padding:7px 12px;font:500 13px inherit;font-family:inherit}
+.wp-btn.up{background:#3858e9;color:#fff}.wp-btn.up[disabled]{background:#e0e0e0;border-color:#e0e0e0;color:#757575;cursor:default}
+.wp-body{display:grid;grid-template-columns:230px 1fr 270px;height:600px}
+.wp-list{border-right:1px solid #e0e0e0;overflow:auto;padding:14px 10px}
+.wp-h{font:600 11px/1 inherit;font-family:inherit;text-transform:uppercase;letter-spacing:.04em;color:#1e1e1e;padding:0 6px 12px}
+.blk{list-style:none;display:flex;flex-direction:column;gap:2px}
+.blk li{display:flex;align-items:center;gap:8px;padding:7px 6px;border-radius:2px;font-size:13px;touch-action:pan-y;user-select:none;position:relative;background:#fff;cursor:pointer}
+.blk li:hover{background:#f0f0f0}.blk li.sel{background:#3858e9;color:#fff}
+.blk li.drag{box-shadow:0 12px 30px -10px rgba(0,0,0,.4);z-index:5}
+.blk .hd{touch-action:none;cursor:grab;opacity:.55;font-size:14px;line-height:1}.blk li.drag .hd{cursor:grabbing}
+.blk .ic{width:20px;height:20px;border-radius:3px;display:grid;place-items:center;font-size:11px;color:#fff;flex:none}
+.blk .nm{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.blk .mv{display:flex;gap:1px;opacity:0}.blk li:hover .mv,.blk li.sel .mv,.blk li:focus-within .mv{opacity:1}
+.blk .mv button{background:none;border:0;width:20px;height:20px;font-size:11px;color:inherit;border-radius:2px}.blk .mv button:hover{background:rgba(0,0,0,.12)}
+.wp-canvas{background:#e0e0e0;overflow:auto;padding:22px}
+.cv{background:#fff;min-height:100%;padding:14px;display:flex;flex-direction:column;gap:10px;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.cv>.b{position:relative;outline:1px solid transparent;outline-offset:3px;border-radius:4px;cursor:pointer;transition:outline-color .2s}
+.cv>.b:hover{outline-color:#3858e9a0}.cv>.b.sel{outline:2px solid #3858e9}
+.bt{position:absolute;top:-38px;left:0;display:none;align-items:center;gap:0;background:#fff;border:1px solid #1e1e1e;border-radius:2px;height:32px;z-index:3;font-size:12px}
+.cv>.b.sel .bt{display:flex}.bt span{padding:0 9px;display:flex;align-items:center;gap:6px;border-right:1px solid #e0e0e0;height:100%}
+.bt button{background:none;border:0;width:30px;height:30px;font-size:12px}.bt button:hover{color:#3858e9}
+.cv>.b:first-child .bt{top:auto;bottom:-38px}
+.wp-side{border-left:1px solid #e0e0e0;overflow:auto}
+.wp-tabs{display:flex;border-bottom:1px solid #e0e0e0}.wp-tabs span{padding:14px 16px;font-weight:500;color:#757575}.wp-tabs span.on{color:#1e1e1e;box-shadow:inset 0 -3px #3858e9}
+.wp-card{display:flex;gap:12px;padding:16px;border-bottom:1px solid #e0e0e0}.wp-card .ic{width:24px;height:24px;border-radius:3px;display:grid;place-items:center;color:#fff;font-size:12px;flex:none}
+.wp-card b{display:block;font-weight:600;font-size:13px}.wp-card small{color:#757575;font-size:12px;display:block;margin-top:3px}
+.wp-pn{padding:16px;border-bottom:1px solid #e0e0e0}.wp-pn label,.wp-pn .lb{display:block;font:500 11px inherit;font-family:inherit;text-transform:uppercase;letter-spacing:.03em;margin-bottom:8px}
+.wp-pn input[type=text]{width:100%;border:1px solid #949494;border-radius:2px;padding:8px 10px;font:inherit;font-size:13px;color:#1e1e1e;background:#fff}
+.wp-pn input[type=text]:focus{outline:2px solid #3858e9;outline-offset:-1px;border-color:#3858e9}
+.seg{display:flex;border:1px solid #1e1e1e;border-radius:2px;overflow:hidden}.seg button{flex:1;border:0;background:#fff;padding:7px 0;font:inherit;font-size:13px;color:#1e1e1e}
+.seg button+button{border-left:1px solid #1e1e1e}.seg button[aria-pressed=true]{background:#1e1e1e;color:#fff}
+.chipsel{display:flex;flex-wrap:wrap;gap:6px}.chipsel button{border:1px solid #949494;background:#fff;border-radius:99px;padding:4px 11px;font:inherit;font-size:12px;color:#1e1e1e}
+.chipsel button[aria-pressed=true]{background:#e8542a;border-color:#e8542a;color:#fff}
+.tgl{display:flex;align-items:center;gap:10px;font-size:13px;cursor:pointer}.tgl input{position:absolute;opacity:0}
+.tgl i{width:36px;height:18px;border-radius:9px;background:#fff;border:1px solid #1e1e1e;position:relative;flex:none;transition:background .2s}
+.tgl i:after{content:"";position:absolute;left:3px;top:3px;width:10px;height:10px;border-radius:50%;background:#1e1e1e;transition:transform .2s}
+.tgl input:checked+i{background:#3858e9;border-color:#3858e9}.tgl input:checked+i:after{background:#fff;transform:translateX(18px)}
+.tgl input:focus-visible+i{outline:2px solid #3858e9;outline-offset:2px}
+.wp-src{padding:14px 16px;color:#757575;font-size:12px;overflow-wrap:anywhere}
+/* rendered blocks (canvas + live) */
+.r{font-family:"IBM Plex Sans Thai",sans-serif;color:#222}
+.r .t{font-weight:700;font-size:15px;display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}.r .t small{font-weight:500;font-size:11px;color:#e8542a}
+.r-hl{background:linear-gradient(120deg,#7a2c0c,#d2582a 60%,#ef8a4b);padding:14px;border-radius:5px;display:grid;grid-template-columns:1.4fr 1fr;gap:8px;min-height:120px;color:#fff}
+.r-hl .t{color:#fff;grid-column:1/-1;margin:0}.r-hl i{background:rgba(255,255,255,.22);border-radius:4px;min-height:60px}.r-hl i:first-of-type{background:rgba(255,255,255,.35)}
+.r-ver .chips{display:flex;gap:5px;margin-bottom:8px;flex-wrap:wrap}.r-ver .chips i{font:500 10px/1 "IBM Plex Sans Thai";font-style:normal;padding:4px 8px;border-radius:99px;background:#f1f1f1;color:#555}.r-ver .chips i.on{background:#e8542a;color:#fff}
+.r-g{display:grid;gap:7px}.r-g i{display:block;border-radius:4px;aspect-ratio:16/10;background:linear-gradient(#c9ccd3,#8d93a1)}
+.r-live{background:#111;padding:12px;border-radius:5px;display:flex;gap:10px;align-items:center}.r-live b{font:700 10px var(--sans);color:#fff;background:#e53935;padding:3px 7px;border-radius:3px}
+.r-live .t{color:#fff;margin:0;flex:none}.r-live i{flex:1;height:44px;border-radius:4px;background:#2a2a2a}
+.r-info .r-g i{aspect-ratio:3/4;background:linear-gradient(160deg,#ffe0b2,#ffab91)}.r-info .ap{font-size:10px;color:#e8542a;margin-top:6px;display:block}
+.r-stat .bars2{display:flex;align-items:end;gap:6px;height:60px}.r-stat .bars2 i{flex:1;background:#3858e9;border-radius:2px 2px 0 0;opacity:.8}
+.wp-flow{display:grid;grid-template-columns:1fr 160px minmax(0,1.1fr);gap:0;align-items:center;margin-top:22px}
+.wp-flow .say{font-size:15px;color:var(--mut)}.wp-flow .say b{color:var(--fg);font-weight:500}
+.wp-flow .pp{display:flex;flex-direction:column;align-items:center;gap:8px;font:500 9.5px var(--mono);letter-spacing:.06em;color:var(--mut);text-align:center}
+.wp-flow .pp b{color:var(--a1);font-weight:500}
+.pipe{position:relative;width:100%;height:2px;background:var(--line)}
+.pipe i{position:absolute;left:0;top:-4px;width:10px;height:10px;border-radius:50%;background:var(--a1);box-shadow:0 0 0 6px rgba(var(--a1r),.15);opacity:0}
+.lv{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--card)}
+.lv .ed-bar{display:flex;justify-content:space-between;gap:10px;padding:8px 12px;border-bottom:1px solid var(--line);font:500 11px var(--mono);color:var(--mut)}
+.lv .ed-bar b{font-weight:500;color:var(--ok)}.lv .ed-bar b.pv{color:var(--warn)}.lv .ed-bar b.busy{color:var(--a1)}
+.lv .pg{background:#fff;height:250px;overflow:hidden;position:relative}
+.lv .pg .in{transform:scale(.5);transform-origin:0 0;width:200%;padding:14px;display:flex;flex-direction:column;gap:10px}
+.ed-note{display:flex;gap:30px;flex-wrap:wrap;margin-top:18px;font-size:14px;color:var(--mut)}
+/* Verify B: x-ray + question path */
+.xr{position:relative;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card);box-shadow:0 50px 90px -60px rgba(0,0,0,.6);cursor:none}
+.xr-bar{display:flex;gap:6px;align-items:center;padding:9px 12px;border-bottom:1px solid var(--line);font:500 11px var(--mono);color:var(--mut)}
+.xr-bar i{width:9px;height:9px;border-radius:50%;border:1px solid var(--line)}.xr-bar span{margin-left:10px}
+.xr-v{position:relative;aspect-ratio:1400/875}
+.xr-v>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.xr-bp{position:absolute;inset:0;--mx:-300px;--my:-300px;--rad:150px;
+ -webkit-mask:radial-gradient(circle var(--rad) at var(--mx) var(--my),#000 98%,transparent 100%);mask:radial-gradient(circle var(--rad) at var(--mx) var(--my),#000 98%,transparent 100%);
+ background-color:var(--bp);background-image:linear-gradient(rgba(var(--a1r),.2) 1px,transparent 1px),linear-gradient(90deg,rgba(var(--a1r),.2) 1px,transparent 1px);background-size:28px 28px}
+.xr.all .xr-bp{-webkit-mask:none;mask:none}
+.xr-bp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.16;filter:grayscale(1) contrast(1.4)}
+.xr-bp svg{position:absolute;inset:0;width:100%;height:100%}.xr-bp rect{fill:rgba(var(--a1r),.08);stroke:var(--a1);stroke-width:1.5;stroke-dasharray:6 5}
+.xr-lab{position:absolute;max-width:300px;font:500 12px/1.4 var(--sans);background:var(--card);border:1px solid var(--a1);padding:7px 10px;border-radius:4px;display:flex;gap:8px;box-shadow:0 12px 30px -18px rgba(0,0,0,.5)}
+.xr-lab b{flex:none;width:18px;height:18px;border-radius:50%;background:var(--a1);color:var(--bg);font:600 10px/18px var(--mono);text-align:center}
+.xr-ring{position:absolute;left:0;top:0;width:300px;height:300px;margin:-150px 0 0 -150px;border-radius:50%;border:1px solid var(--a1);box-shadow:0 0 0 14px rgba(var(--a1r),.08);pointer-events:none;opacity:0;transition:opacity .3s}
+.xr:hover .xr-ring{opacity:1}.xr.all .xr-ring{opacity:0!important}
+.xr-tog{position:absolute;right:12px;bottom:12px;z-index:3;cursor:pointer}
+.hint .mb{display:none}.xr-leg{display:none;list-style:none;gap:10px;margin-top:16px}.xr-leg li{display:flex;gap:12px;align-items:flex-start;font-size:14.5px;line-height:1.5;color:var(--fg)}.xr-leg b{flex:none;width:24px;height:24px;border-radius:50%;background:var(--a1);color:var(--bg);font:600 12px/24px var(--mono);text-align:center}
+.qp{display:grid;grid-template-columns:repeat(6,1fr);gap:0;margin-top:20px;position:relative;counter-reset:q}
+.qp .n{position:relative;padding:62px 14px 0 0}
+.qp .n:before{content:"";position:absolute;left:0;right:0;top:22px;height:1px;background:var(--line)}
+.qp .n:after{content:"";position:absolute;left:0;right:0;top:22px;height:1px;background:var(--a1);transform:scaleX(var(--p,0));transform-origin:left}
+.qp .dot{position:absolute;left:0;top:10px;width:25px;height:25px;border-radius:50%;border:1px solid var(--line);background:var(--bg);z-index:2;display:grid;place-items:center;font:500 10px var(--mono);color:var(--mut);transition:.4s}
+.qp .n.on .dot{background:var(--a1);border-color:var(--a1);color:var(--bg);box-shadow:0 0 0 8px rgba(var(--a1r),.15)}
+.qp h5{font:var(--hw) 20px/1.2 var(--serif)}html[lang=th] .qp h5{font:var(--thw) 16px/1.45 var(--thh)}
+.qp p{font-size:13.5px;color:var(--mut);margin-top:6px;line-height:1.5}
+.qp .side{display:inline-block;font:500 10px var(--mono);letter-spacing:.06em;color:var(--a1);border:1px solid var(--a1);border-radius:3px;padding:2px 6px;margin-top:8px}
+.ask{display:flex;gap:14px;align-items:center;margin-top:30px;flex-wrap:wrap}
+.ask .q{flex:1;min-width:240px;border:1px solid var(--line);border-radius:99px;padding:13px 20px;background:var(--card);color:var(--mut);font-size:15px}
+.big{display:grid;grid-template-columns:auto 1fr;gap:40px;align-items:center;margin-top:50px;border:1px solid var(--line);border-radius:10px;padding:34px 38px;background:var(--card)}
+.big .fig{font:var(--hw) clamp(70px,8vw,130px)/.9 var(--serif);letter-spacing:-.03em;white-space:nowrap}
+.big .fig s{color:var(--mut);text-decoration:none;font-size:.55em}.big .fig b{font-weight:400;color:var(--a1)}
+.bars{display:flex;flex-direction:column;gap:10px}
+.bar{display:grid;grid-template-columns:70px 1fr 44px;gap:12px;align-items:center;font:500 12px var(--mono);color:var(--mut)}
+.bar .tr{height:10px;border-radius:9px;background:rgba(var(--fgr),.08);overflow:hidden}.bar .tr i{display:block;height:100%;border-radius:9px;background:var(--bad);width:var(--w)}
+.bar.af .tr i{background:var(--ok)}
+/* BBAir horizontal */
+.hz{position:relative}
+.hz-track{display:flex;gap:28px;width:max-content;padding:0 max(32px,calc((100vw - 1320px)/2))}
+.stg{width:min(980px,78vw);flex:none;border:1px solid var(--line);border-radius:12px;background:var(--card);padding:34px;display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:center;min-height:500px}
+.stg .yr{font:500 11px var(--mono);letter-spacing:.14em;color:var(--a1)}
+.stg h3{font-size:clamp(30px,3vw,46px);line-height:1.05;margin:12px 0 14px}html[lang=th] .stg h3{font-size:clamp(24px,2.4vw,34px);line-height:1.35}
+.stg p{color:var(--mut);font-size:15.5px}
+.stg ul{list-style:none;margin-top:16px}.stg li{padding:9px 0;border-top:1px solid var(--line);font-size:14.5px}
+.stg .shot{border-radius:8px;overflow:hidden;border:1px solid var(--line);aspect-ratio:16/11}.stg .shot img{width:100%;height:100%;object-fit:cover;object-position:top}
+.stg.s3{background:var(--fg);color:var(--bg);border-color:var(--fg)}.stg.s3 p{color:color-mix(in srgb,var(--bg) 70%,transparent)}.stg.s3 li{border-color:color-mix(in srgb,var(--bg) 18%,transparent)}
+.nums{display:grid;grid-template-columns:1fr 1fr;gap:20px 24px}
+.nums div{border-top:1px solid color-mix(in srgb,var(--bg) 25%,transparent);padding-top:10px}
+.nums b{display:block;font:var(--hw) clamp(34px,3.4vw,54px)/1 var(--serif);color:var(--y)}
+.nums span{font-size:13px;opacity:.75}
+.stg .tag{display:inline-block;font:500 10px var(--mono);letter-spacing:.1em;text-transform:uppercase;border:1px solid currentColor;padding:3px 8px;border-radius:3px;margin-top:20px;opacity:.75}
+.hz-prog{height:1px;background:var(--line);margin:34px auto 0;width:min(1320px,100% - 64px);position:relative}.hz-prog i{position:absolute;left:0;top:0;height:1px;width:100%;background:var(--a1);transform:scaleX(0);transform-origin:left}
+/* MyTCAS */
+.pl{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-bottom:50px}
+.pl div{border:1px solid var(--line);border-radius:8px;padding:18px;background:var(--card);position:relative}
+.pl div:not(:last-child):after{content:"→";position:absolute;right:-13px;top:50%;transform:translateY(-50%);color:var(--a1);background:var(--bg);font-size:14px;z-index:2}
+.pl small{font:500 10px var(--mono);letter-spacing:.12em;color:var(--a1)}
+.pl h5{font:var(--hw) 20px/1.15 var(--serif);margin:6px 0}html[lang=th] .pl h5{font:var(--thw) 16px/1.4 var(--thh)}
+.pl p{font-size:13px;color:var(--mut);line-height:1.5}
+.rep{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
+.stack{position:relative;height:400px;perspective:1600px}
+.sheet{position:absolute;inset:0 30px 0 0;background:#fffdf9;color:#1d1a16;border-radius:6px;box-shadow:0 30px 60px -30px rgba(0,0,0,.5),0 0 0 1px rgba(0,0,0,.06);padding:30px;transform-origin:left center;backface-visibility:hidden;cursor:pointer}
+.sheet:nth-child(1){transform:translate(24px,20px) rotate(2.4deg)}.sheet:nth-child(2){transform:translate(12px,10px) rotate(1.2deg)}
+.sheet .hd{display:flex;justify-content:space-between;font:500 10px var(--mono);letter-spacing:.1em;color:#7a6f63;border-bottom:1px solid #e6dfd3;padding-bottom:10px;margin-bottom:18px}
+.sheet h4{font:var(--hw) 30px/1.1 var(--serif);margin-bottom:12px}html[lang=th] .sheet h4{font:var(--thw) 22px/1.4 var(--thh)}
+.sheet p{font-size:14px;color:#5e554b}
+.dots{display:grid;grid-template-columns:repeat(14,1fr);gap:6px;margin:22px 0;max-width:340px}
+.dots i{aspect-ratio:1;border-radius:50%;background:#2F6B4F;opacity:.85}.dots i.e{background:#8A5A2B}.dots i.c{background:#A23B2A;box-shadow:0 0 0 3px rgba(162,59,42,.25)}
+.lg{display:flex;gap:16px;flex-wrap:wrap;font:500 11px var(--mono);color:#7a6f63}.lg span:before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;background:var(--c)}
+.steps{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
+.steps li{border:1px solid #e6dfd3;border-radius:4px;overflow:hidden;font:500 10px var(--mono);color:#7a6f63}
+.steps li i{display:block;aspect-ratio:4/3;background:#eee8dd url(assets/real/x-mytcas-desktop.jpg) top/cover}
+.steps li:nth-child(2) i{background-position:30% 40%}.steps li:nth-child(3) i{background-position:70% 70%}
+.steps li span{display:block;padding:6px 8px}
+.ev{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}.ev span{font:500 10px var(--mono);border:1px solid #d9cfc0;border-radius:3px;padding:3px 8px;color:#5e554b}
+.stamp{display:inline-block;border:2px solid #A23B2A;color:#A23B2A;font:600 14px var(--mono);letter-spacing:.16em;text-transform:uppercase;padding:8px 16px;transform:rotate(-6deg);margin:26px 0 18px;border-radius:4px}
+.flipbtn{margin-top:20px}
+/* Policy Watch */
+.pw{display:grid;grid-template-columns:1.1fr .9fr;gap:50px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:40px;background:var(--card)}
+.pw .shot{border-radius:8px;overflow:hidden;border:1px solid var(--line)}
+.pw h3{font-size:clamp(30px,3vw,46px);line-height:1.08;margin:12px 0 16px}html[lang=th] .pw h3{font-size:clamp(24px,2.4vw,34px);line-height:1.38}
+.pw ul{list-style:none}.pw li{padding:11px 0;border-top:1px solid var(--line);font-size:15px;display:flex;gap:12px}.pw li:before{content:"✦";color:var(--a1);font-size:11px;margin-top:5px}
+/* contact */
+.end{padding:170px 0 60px;border-top:1px solid var(--line);margin-top:120px}
+.end h2{font:var(--hw) clamp(60px,11vw,190px)/.9 var(--serif);letter-spacing:-.04em}
+html[lang=th] .end h2{font:var(--thw) clamp(46px,7vw,110px)/1.15 var(--thh);letter-spacing:-.01em}
+.end h2 a{background:linear-gradient(var(--a1),var(--a1)) 0 100%/0 2px no-repeat;transition:background-size .8s var(--ease)}.end h2 a:hover{background-size:100% 2px}
+.end .row{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap;margin-top:50px}
+.end .ct{display:flex;gap:12px;flex-wrap:wrap}
+.end .sm{display:flex;gap:26px;flex-wrap:wrap;font-size:15px}.end .sm a{border-bottom:1px solid var(--line);padding-bottom:3px}
+.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-top:90px;font:500 11px var(--mono);letter-spacing:.08em;color:var(--mut)}
+.draft{position:fixed;left:14px;bottom:12px;z-index:60;padding:6px 10px;background:var(--card);color:var(--mut);border:1px solid var(--line);font:500 10px var(--mono);letter-spacing:.1em;border-radius:3px}
+/* cursor */
+.cur{position:fixed;left:0;top:0;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:var(--a1);pointer-events:none;z-index:90;transition:width .3s,height .3s,margin .3s,background .3s;display:none}
+.cur.hot{width:46px;height:46px;margin:-23px 0 0 -23px;background:rgba(var(--a1r),.14);border:1px solid var(--a1)}
+@media (hover:hover) and (pointer:fine){.cur{display:block}}
+/* responsive */
+@media (max-width:1100px){.wall{grid-template-columns:repeat(3,1fr)}.fixes{grid-template-columns:1fr 1fr}.qp{grid-template-columns:repeat(3,1fr);row-gap:30px}.pl{grid-template-columns:repeat(3,1fr)}.pl div:after{display:none}}
+@media (max-width:900px){
+ .wrap{width:calc(100% - 36px)}.nl,.me small{display:none}.nav{padding:8px 8px 8px 18px;top:10px}.nav .btn{display:none}
+ .hero{min-height:auto;padding:110px 0 50px}.hero .wrap{grid-template-columns:1fr}.deck{height:300px;margin-top:10px}.deck a{width:min(300px,64vw);margin:calc(min(300px,64vw)*-.33) 0 0 calc(min(300px,64vw)*-.5)}.cue{display:none}
+ .sec{padding:96px 0 20px}.case{padding:100px 0 20px}
+ .cats{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:30px -18px 24px;padding:0 18px}
+ .wall{grid-template-columns:1fr 1fr;gap:24px 12px}.wc h3{font-size:18px}html[lang=th] .wc h3{font-size:16px}.wc p{display:none}.wc .rl{font-size:11px}html[lang=th] .wc .rl{font-size:11.5px}
+ .case-h{grid-template-columns:1fr;gap:10px}.case-h .num{font-size:70px;grid-row:auto}
+ .cols,.rep,.pw{grid-template-columns:1fr;gap:30px}.pw{padding:22px}
+ .wp-body{grid-template-columns:1fr;height:auto}.wp-list{border-right:0;border-bottom:1px solid #e0e0e0;max-height:none}.wp-canvas{padding:12px;max-height:440px}.wp-side{border-left:0;border-top:1px solid #e0e0e0}
+ .wp-doc,.wp-top .hide-m{display:none}.wp-top{justify-content:space-between}.wp-flow{grid-template-columns:1fr;gap:14px}.wp-flow .pp{flex-direction:row}.wp-flow .pp .pipe{flex:1}
+ .fixes{grid-template-columns:1fr}.qp{grid-template-columns:1fr;row-gap:0}.qp .n{padding:0 0 24px 44px}.qp .n:before,.qp .n:after{left:12px;right:auto;top:0;bottom:0;width:1px;height:auto}.qp .n:after{transform:scaleY(var(--p,0));transform-origin:top}.qp .dot{top:0}
+ .big{grid-template-columns:1fr;padding:24px;gap:20px}
+ .hz-track{flex-direction:column;width:auto;padding:0 18px}.stg{width:100%;grid-template-columns:minmax(0,1fr);padding:22px;min-height:0;gap:20px}.stg>*{min-width:0}.stg .yr{line-height:1.7;overflow-wrap:anywhere}.nums{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px 14px}.nums b{font-size:clamp(20px,6vw,30px)}.nums span{font-size:12.5px;display:block;line-height:1.45}.hz-prog{display:none}
+ .pl{grid-template-columns:1fr 1fr}.stack{height:440px}.sheet{inset:0 16px 0 0;padding:22px}.dots{grid-template-columns:repeat(10,1fr)}
+ .xr{cursor:auto}.xr-bp{-webkit-mask:none!important;mask:none!important}.xr-lab{padding:0;border:0;background:none;box-shadow:none}.xr-lab .xt{display:none}.xr-lab b{width:24px;height:24px;font-size:12px;line-height:24px;box-shadow:0 0 0 4px rgba(var(--a1r),.25)}.xr-ring,.xr-tog,.hint .dk{display:none}.hint .mb{display:inline}.xr-leg{display:grid}
+ .lang{min-height:40px;padding:8px 16px}.cats button{min-height:40px}.blk .mv{opacity:1}.blk .hd{padding:10px 8px;margin:-10px -4px}.blk .mv button{width:34px;height:34px;font-size:14px}.bt{height:40px;top:-46px}.cv>.b:first-child .bt{bottom:-46px}.bt button{width:40px;height:38px}.chipsel button{min-height:34px;padding:6px 13px}.wp-btn{min-height:40px}
+ .end .sm a{padding:10px 0 6px}.me{padding:8px 0}.k,.stg .yr{font-size:11px}.stg .tag{font-size:11px}
+ .end{padding:110px 0 40px;margin-top:70px}}
+@media (max-width:520px){.tones button{width:15px;height:15px}.hero h1{font-size:46px}html[lang=th] .hero h1{font-size:34px}.pl{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+:root,html[data-tone]{--bg:#0A0B0D;--card:#121419;--fg:#ECEDEE;--fgr:236,237,238;--mut:#8E939C;--line:rgba(236,237,238,.12);--a1:#C6F432;--a1r:198,244,50;--y:#C6F432;--bp:#0F1216;--ok:#6EE7A8;--bad:#FF7A6B;--warn:#F5C04A;--serif:"Space Grotesk","Bai Jamjuree",sans-serif;--sans:"IBM Plex Sans","Bai Jamjuree",system-ui,sans-serif;--thh:"Bai Jamjuree",sans-serif;--thb:"Bai Jamjuree",sans-serif;--hw:600;--thw:600}.moods{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:70;display:flex;gap:4px;padding:5px;border-radius:99px;background:#111;box-shadow:0 10px 30px -10px rgba(0,0,0,.5);max-width:calc(100% - 20px);overflow-x:auto}.moods a{font:500 12px/1 var(--sans);color:#ddd;padding:8px 12px;border-radius:99px;white-space:nowrap}.moods a[aria-current]{background:#fff;color:#111}.draft{display:none}.tones{display:none!important}@media(max-width:600px){.moods .mn{display:none}.moods a{padding:9px 16px}.moods a[aria-current] .mn{display:inline}}em{font-style:normal}.hero h1{letter-spacing:-.045em}.btn:not(.g){background:var(--a1);color:#0A0B0D}.btn.g{border-color:var(--line)}.wc .im,.fix,.stg,.pw,.big,.pl div,.xr{border-radius:4px}.stg.s3{background:#16190f;border-color:var(--a1);color:var(--fg)}.stg.s3 p{color:var(--mut)}.case-h .num{-webkit-text-stroke:1px var(--a1);color:transparent}.sheet{background:#F4F4F0}html{background:var(--bg)}body{background:transparent!important}#bg3d{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;display:block}#bgglow{position:fixed;inset:-20%;z-index:-1;pointer-events:none;background:radial-gradient(600px circle at var(--gx,70%) var(--gy,30%),rgba(var(--a1r),.10),transparent 60%),radial-gradient(900px circle at 15% 110%,rgba(80,120,255,.08),transparent 60%);transition:background .2s}
+.draft{display:none!important}
+html[data-h=h2] .hero#top,html[data-h=h3] .hero#top{display:none}
+.hv{display:none;position:relative;min-height:100vh;padding:140px 0 70px}
+html[data-h=h2] .hv[data-v=h2],html[data-h=h3] .hv[data-v=h3]{display:grid;align-items:center}
+.hv h1{font-size:clamp(50px,6.6vw,112px);line-height:.96;letter-spacing:-.045em;margin:26px 0 28px}
+html[lang=th] .hv h1{font:var(--thw) clamp(38px,4.6vw,74px)/1.2 var(--thh);letter-spacing:0}
+.hv h1 em{color:var(--a1)}
+.hv .sub{color:var(--mut);font-size:clamp(17px,1.35vw,20px);max-width:46ch}.hv .sub b{color:var(--fg);font-weight:500}
+.hv .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+/* H2 terminal */
+.hv2{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.term{background:var(--card);border:1px solid var(--line);border-radius:6px;font:400 14px/1.7 var(--mono);box-shadow:0 30px 80px -30px rgba(0,0,0,.8),0 0 0 1px rgba(var(--a1r),.06)}
+html[lang=th] .term{font-family:var(--mono),var(--thb)}
+.term .tb{display:flex;align-items:center;gap:7px;padding:12px 14px;border-bottom:1px solid var(--line)}
+.term .tb i{width:10px;height:10px;border-radius:50%;background:#2a2d33}.term .tb span{margin-left:auto;color:var(--mut);font-size:12px}
+.tbody{padding:18px 20px 22px}.tbody p{min-height:1.7em}.ps{color:var(--a1);margin-right:8px}.tres{color:var(--mut)}.tres.n20{color:var(--fg);font:600 42px/1.1 var(--serif);margin:2px 0 6px}
+.tl{display:grid;grid-template-columns:32px 130px 1fr;gap:10px;padding:5px 8px;margin:0 -8px;border-radius:4px;color:var(--fg);transition:background .2s}
+.tl b{color:var(--a1);font-weight:500}.tl .pd{color:var(--mut)}.tl:hover,.tl:focus-visible{background:rgba(var(--a1r),.08)}.tl:hover .pd{color:var(--fg)}
+.tbody a.tsc{display:inline-block;padding:8px 0;color:var(--fg);border-bottom:1px solid var(--a1)}
+.caret{display:inline-block;width:8px;height:1.1em;background:var(--a1);vertical-align:-2px;margin-left:6px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.js .term .o{opacity:0}.js .term.go .o,.term.done .o{opacity:1}
+/* H3 index */
+.hv3 .vnm{font-size:clamp(90px,17vw,300px);line-height:.85;letter-spacing:-.06em;margin:18px 0 26px}
+html[lang=th] .hv3 .vnm{font:600 clamp(90px,17vw,300px)/.85 var(--serif);letter-spacing:-.06em}
+.hv3r{display:flex;justify-content:space-between;align-items:end;gap:32px;flex-wrap:wrap}.hv3r .cta{margin-top:0}
+.idx{margin-top:64px;border-top:1px solid var(--line)}
+.ih{display:flex;justify-content:space-between;font:500 11px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--a1);padding:14px 0}
+html[lang=th] .ih{font:500 13px var(--thb);letter-spacing:0}.ih span{color:var(--mut)}
+.ir{display:grid;grid-template-columns:56px 1.1fr 1.4fr 1fr 24px;gap:18px;align-items:center;padding:20px 0;border-top:1px solid var(--line);transition:padding .35s var(--ease),color .2s}
+.ir b{font:500 13px var(--mono);color:var(--a1)}.ir .ipn{font:600 clamp(22px,2.2vw,34px)/1.1 var(--serif);letter-spacing:-.02em}
+.ir .il{color:var(--mut)}.ir .iro{font:500 12px var(--mono);color:var(--mut);text-transform:uppercase;letter-spacing:.08em}
+html[lang=th] .ir .iro{font:500 13px var(--thb);letter-spacing:0;text-transform:none}
+.ir img{display:none}.ir i{font-style:normal;color:var(--mut);transition:transform .3s var(--ease),color .2s}
+.ir:hover,.ir:focus-visible{padding-left:14px}.ir:hover i{color:var(--a1);transform:translate(3px,-3px)}.ir:hover .il{color:var(--fg)}
+.vprev{position:fixed;left:0;top:0;width:340px;aspect-ratio:16/10;pointer-events:none;z-index:40;border-radius:4px;overflow:hidden;border:1px solid var(--line);opacity:0;transform:translate(-50%,-50%) scale(.9);transition:opacity .25s,transform .25s;box-shadow:0 30px 60px -20px #000}
+.vprev.on{opacity:1;transform:translate(-50%,-50%) scale(1)}.vprev img{width:100%;height:100%;object-fit:cover;object-position:top}
+/* contact variants */
+html[data-c=c2] .end[data-v=c1],html[data-c=c3] .end[data-v=c1]{display:none}
+.ctv{display:none;border-top:1px solid var(--line);margin-top:120px;padding:140px 0 50px;position:relative}
+html[data-c=c2] .cv2,html[data-c=c3] .cv3{display:block}
+.ctv .foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;color:var(--mut);font:400 12px var(--mono);margin-top:48px;padding-top:22px;border-top:1px solid var(--line)}
+.cp{background:none;border:1px solid var(--line);border-radius:99px;padding:8px 16px;font:500 13px var(--mono);color:var(--fg);min-height:40px;transition:border-color .2s,background .2s}
+.cp:hover{border-color:var(--a1)}.cp.ok{background:var(--a1);color:var(--bg);border-color:var(--a1)}
+.c2l{color:var(--mut);margin-top:18px;font-size:clamp(17px,1.4vw,21px)}
+.c2m{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin:18px 0 70px}
+.c2m a{padding:6px 0;font:600 clamp(28px,4.4vw,72px)/1.05 var(--serif);letter-spacing:-.03em;background:linear-gradient(var(--a1),var(--a1)) 0 100%/0 3px no-repeat;transition:background-size .5s var(--ease);overflow-wrap:anywhere}
+.c2m a:hover{background-size:100% 3px}
+.c2g{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;border-top:1px solid var(--line);padding-top:28px}
+.c2g h4{font:500 11px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--a1);margin-bottom:12px}
+html[lang=th] .c2g h4{font:500 13px var(--thb);letter-spacing:0}
+.c2g a{display:block;padding:7px 0;color:var(--fg);opacity:.85}.c2g a:hover{opacity:1;color:var(--a1)}
+.wm{position:relative;margin-top:60px;font:700 clamp(70px,19.5vw,380px)/.8 var(--serif);letter-spacing:-.06em;white-space:nowrap;user-select:none}
+.wm span{display:block;color:transparent;-webkit-text-stroke:1px rgba(var(--a1r),.55)}
+.wm .fill{position:absolute;inset:0;color:var(--a1);-webkit-text-stroke:0;clip-path:inset(0 100% 0 0)}
+.c3{display:grid;grid-template-columns:1.2fr .8fr;gap:64px;align-items:start}
+.c3 h2{font-size:clamp(40px,5vw,82px);line-height:1;letter-spacing:-.03em;margin:22px 0 36px}
+html[lang=th] .c3 h2{font:var(--thw) clamp(32px,3.8vw,58px)/1.28 var(--thh);letter-spacing:0}.c3 h2 em{color:var(--a1);display:block}
+.c3p{list-style:none;border-top:1px solid var(--line)}.c3p li{display:flex;gap:18px;padding:16px 0;border-bottom:1px solid var(--line);font-size:clamp(17px,1.3vw,20px)}
+.c3p b{font:500 13px/1.9 var(--mono);color:var(--a1)}
+.c3c{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:28px;display:flex;flex-direction:column;gap:12px;position:sticky;top:100px}
+.c3c .btn{justify-content:space-between;min-height:52px}
+.c3c .st{display:flex;align-items:center;gap:10px;font:500 12px var(--mono);color:var(--mut);margin-bottom:6px}
+html[lang=th] .c3c .st{font:500 14px var(--thb)}
+.c3c .st i{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 4px rgba(110,231,168,.15)}
+.chip{width:100%;text-align:left;overflow-wrap:anywhere}.cpl{color:var(--a1)}.cp.ok .cpl{color:var(--bg)}
+.c3s{display:flex;gap:22px;margin-top:6px}.c3s a{padding:8px 0;color:var(--mut)}.c3s a:hover{color:var(--a1)}
+/* sticky mobile bar */
+.sbar{display:none}
+@media (max-width:900px){
+ html[data-s=s1] .sbar{display:flex;position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:60;gap:8px;padding:8px;border-radius:99px;background:rgba(18,20,25,.86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--line);transform:translateY(140%);opacity:0;visibility:hidden;transition:transform .4s var(--ease),opacity .3s,visibility .4s}
+ html[data-s=s1] .sbar.on{transform:none;opacity:1;visibility:visible}
+ html[data-s=s1].opts-on .sbar{bottom:calc(70px + env(safe-area-inset-bottom))}
+ .sbar .btn{flex:1;justify-content:center;padding:12px 14px;min-height:44px}
+}
+/* switcher */
+.opts{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:80;display:flex;align-items:center;gap:10px;padding:6px 6px 6px 14px;border-radius:99px;background:#16181d;border:1px solid rgba(255,255,255,.12);box-shadow:0 12px 40px -10px #000;font:500 12px var(--mono);max-width:calc(100% - 16px);overflow-x:auto}
+html[lang=th] .opts{font:500 13px var(--thb)}
+.og{display:flex;align-items:center;gap:3px;white-space:nowrap}.og>span{color:#9aa0a8;margin-right:5px}
+.og button{background:none;border:0;color:#ddd;min-width:34px;height:34px;padding:0 10px;border-radius:99px}
+.og button[aria-pressed=true]{background:var(--a1);color:#0A0B0D}
+.ox,.oshow{background:none;border:0;color:#9aa0a8;width:34px;height:34px;border-radius:50%;font-size:18px}
+.oshow{display:none;position:fixed;right:14px;bottom:14px;z-index:80;background:#16181d;border:1px solid rgba(255,255,255,.12)}
+html.opts-off .opts{display:none}html.opts-off .oshow{display:block}
+@media (max-width:1100px){.hv2{grid-template-columns:1fr;gap:44px}.ir{grid-template-columns:44px 1fr 1fr 24px}.ir .iro{display:none}}
+@media (max-width:900px){
+ .hv{min-height:auto;padding:118px 0 56px}
+ .term{font-size:12.5px}.tl{grid-template-columns:26px 1fr;row-gap:0}.tl .pd{grid-column:2;font-size:12px}
+ .ir{grid-template-columns:30px 1fr 84px;gap:4px 12px;padding:16px 0}.ir .ipn{grid-column:2}.ir .il{grid-column:2;grid-row:2;font-size:14px}
+ .ir img{display:block;grid-column:3;grid-row:1/3;width:84px;aspect-ratio:4/3;object-fit:cover;object-position:top;border-radius:3px;border:1px solid var(--line)}
+ .ir i{display:none}.ir b{grid-row:1/3;align-self:start;padding-top:6px}.ir:hover{padding-left:0}.ih span{display:none}
+ .vprev{display:none}
+ .ctv{padding:96px 0 110px;margin-top:80px}.c2g{grid-template-columns:1fr 1fr}.c2g a{padding:10px 0}
+ .c3{grid-template-columns:1fr;gap:36px}.c3c{position:static}
+ .opts{gap:6px;padding:5px 5px 5px 10px;bottom:10px}.og>span{display:none}.og+.og{border-left:1px solid rgba(255,255,255,.12);padding-left:6px}
+}
+@media (prefers-reduced-motion:reduce){.caret{animation:none}.wm .fill{clip-path:none;opacity:.15}}
+</style><style id="mfix">
+/* mobile fixes (Fixer, 2026-12-11) */
+.nw{white-space:nowrap}
+html[lang=th] .stg .yr{letter-spacing:.02em;font-family:var(--thb)}
+@media (max-width:900px){
+ html .deck span,html .cats sup,html .wc .no,html .fix .p,html .fix .s,html .qp .dot,html .qp .side,
+ html .pl small,html .sheet .hd span,html .steps li span,html .sheet .ev span,html .wp-flow .pp span,
+ html .wp-flow .pp b,html .r .chips i,html .r-live b,html .r-info .ap{font-size:11px}
+ html .nums b small{font-size:max(11px,.45em)!important}
+ .big{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:400px){.big .fig{font-size:56px}}
+/* contact 2: keep the big email on one line on small phones (was "gmail.c|om" at 320px) */
+@media (max-width:480px){.c2m a{font-size:7.2vw;overflow-wrap:normal}}
+</style>
+</head><body><div class="cur" aria-hidden="true"></div>
 
-      main { max-width: 980px; margin: 0 auto; padding: 56px 16px 40px; position: relative; }
-      #lang {
-        position: absolute; top: 20px; right: 16px;
-        font: 600 14px "IBM Plex Sans Thai", sans-serif; color: var(--espresso);
-        padding: 6px 14px; border: 2px solid var(--espresso); border-radius: 4px;
-        background: var(--sign); box-shadow: 3px 3px 0 var(--espresso); cursor: pointer;
-      }
+<nav class="nav" id="nav" aria-label="Main"><a class="me" href="#top">Junior<small>Chanakarn Prasansuk</small></a>
+<div class="nl"><a href="#work"><span class="en">Work</span><span class="th">ผลงาน</span></a><a href="#verify"><span class="en">Case studies</span><span class="th">งานเด่น</span></a><a href="#contact"><span class="en">Contact</span><span class="th">ติดต่อ</span></a></div>
+<div class="nr"><button class="lang" id="lang" type="button" aria-label="Switch language">ไทย</button><a class="btn" href="mailto:jrchanakarn@gmail.com"><span class="en">Email me</span><span class="th">ส่งอีเมล</span></a></div></nav>
+<main>
+<header class="hero" id="top"><div class="wrap"><div>
+<div class="k avail"><i></i><span class="en">Full-stack developer &amp; <span class="nw">AI engineer</span> · <span class="nw">open to new roles</span></span><span class="th">Full-Stack Developer และ <span class="nw">AI Engineer</span> · <span class="nw">พร้อมรับตำแหน่งใหม่</span></span></div>
+<h1><span class="en"><span class="ln"><span>Hi, I’m</span></span><span class="ln"><span><em>Junior.</em></span></span></span><span class="th"><span class="ln"><span>สวัสดีครับ</span></span><span class="ln"><span>ผม <em>Junior</em></span></span></span></h1>
+<p class="sub"><span class="en">A <b>full-stack developer</b> and <b>AI engineer</b>. I build websites, the systems behind them, and AI that answers from real data. 20 of my sites are live.</span><span class="th">ผมเป็น <b>Full-Stack Developer</b> และ <b>AI Engineer</b> ทำเว็บ ระบบหลังบ้าน และ AI ที่ตอบจากข้อมูลจริง ตอนนี้มีเว็บที่ใช้งานจริง 20 เว็บ</span></p>
+<div class="cta"><a class="btn" href="mailto:jrchanakarn@gmail.com"><span class="en">Email me</span><span class="th">ส่งอีเมล</span> <i>→</i></a><a class="btn g en" href="assets/files/Resume_Chanakarn_EN_2026.pdf" download>Résumé · PDF <i>↓</i></a><a class="btn g th" href="assets/files/Resume_Chanakarn_TH_2026.pdf" download>เรซูเม่ · PDF <i>↓</i></a></div></div>
+<div class="deck" id="deck"><a href="https://readthecloud.co/" target="_blank" rel="noopener" data-i="0"><img src="assets/real/x-thecloud-desktop.jpg" srcset="assets/real/m/x-thecloud-desktop.jpg 900w, assets/real/x-thecloud-desktop.jpg 1400w" sizes="(max-width:900px) min(300px,64vw), 460px" alt="readthecloud.co" decoding="async"><span>readthecloud.co</span></a><a href="https://bbair.co.th/" target="_blank" rel="noopener" data-i="1"><img src="assets/real/x-bbaircoth-hero.jpg" srcset="assets/real/m/x-bbaircoth-hero.jpg 900w, assets/real/x-bbaircoth-hero.jpg 1400w" sizes="(max-width:900px) min(300px,64vw), 460px" alt="bbair.co.th" decoding="async"><span>bbair.co.th</span></a><a href="https://policywatch.thaipbs.or.th/home" target="_blank" rel="noopener" data-i="2"><img src="assets/real/x-policywatch-desktop.jpg" srcset="assets/real/m/x-policywatch-desktop.jpg 900w, assets/real/x-policywatch-desktop.jpg 1400w" sizes="(max-width:900px) min(300px,64vw), 460px" alt="policywatch.thaipbs.or.th" decoding="async"><span>policywatch.thaipbs.or.th</span></a><a href="https://www.mytcas.com/" target="_blank" rel="noopener" data-i="3"><img src="assets/real/x-mytcas-desktop.jpg" srcset="assets/real/m/x-mytcas-desktop.jpg 900w, assets/real/x-mytcas-desktop.jpg 1400w" sizes="(max-width:900px) min(300px,64vw), 460px" alt="mytcas.com" decoding="async"><span>mytcas.com</span></a><a href="https://www.thaipbs.or.th/verify" target="_blank" rel="noopener" data-i="4"><img src="assets/real/x-verify-hero.jpg" srcset="assets/real/m/x-verify-hero.jpg 900w, assets/real/x-verify-hero.jpg 1400w" sizes="(max-width:900px) min(300px,64vw), 460px" fetchpriority="high" alt="thaipbs.or.th/verify" decoding="async" fetchpriority=high><span>thaipbs.or.th/verify</span></a></div></div>
+<a class="cue" href="#work"><span class="en">20 sites below</span><span class="th">ดู 20 เว็บด้านล่าง</span></a></header>
+<div class="mq" aria-hidden="true"><div class="tr" id="mq"><b>Thai PBS Verify</b><b>Thai PBS Policy Watch</b><b>The Visual by Thai PBS</b><b>The Cloud</b><b>Passive Way</b><b>Jitta Wealth</b><b>Muangthai Capital</b><b>NIDA</b><b>NIDA · Graduate School of Law</b><b>NIDA · Sikhio Campus</b><b>MyTCAS</b><b>PMU A (บพท.)</b><b>BBAIRTRADING</b><b>BBAir</b><b>Lamune Shop</b><b>bookscape</b><b>iHearBand</b><b>Mokhwan</b><b>Deskbit</b><b>Portbit</b><b>Thai PBS Verify</b><b>Thai PBS Policy Watch</b><b>The Visual by Thai PBS</b><b>The Cloud</b><b>Passive Way</b><b>Jitta Wealth</b><b>Muangthai Capital</b><b>NIDA</b><b>NIDA · Graduate School of Law</b><b>NIDA · Sikhio Campus</b><b>MyTCAS</b><b>PMU A (บพท.)</b><b>BBAIRTRADING</b><b>BBAir</b><b>Lamune Shop</b><b>bookscape</b><b>iHearBand</b><b>Mokhwan</b><b>Deskbit</b><b>Portbit</b></div></div>
+<section class="sec" id="work"><div class="wrap">
+<div class="wall-top"><div><div class="k"><span class="en">Selected work · 2022 to now</span><span class="th">ผลงาน · 2565 ถึงปัจจุบัน</span></div>
+<h2><span class="en">20 live sites, <em>from newsrooms to shopfronts.</em></span><span class="th">20 เว็บที่ใช้งานจริง <em>ตั้งแต่ห้องข่าวถึงหน้าร้าน</em></span></h2></div>
+<p class="lead" style="max-width:40ch"><span class="en">Public media, finance, universities, online shops and a few projects of my own. Each card opens the real site.</span><span class="th">สื่อสาธารณะ การเงิน มหาวิทยาลัย ร้านค้าออนไลน์ และงานของผมเอง กดการ์ดเพื่อเปิดเว็บจริง</span></p></div>
+<div class="cats" role="group" aria-label="Filter"><button type="button" data-c="all" aria-pressed="true"><span class="en">All</span><span class="th">ทั้งหมด</span><sup>20</sup></button><button type="button" data-c="media" aria-pressed="false"><span class="en">Media</span><span class="th">สื่อ</span><sup>4</sup></button><button type="button" data-c="finance" aria-pressed="false"><span class="en">Finance</span><span class="th">การเงิน</span><sup>3</sup></button><button type="button" data-c="edu" aria-pressed="false"><span class="en">Education & public</span><span class="th">การศึกษาและหน่วยงานรัฐ</span><sup>5</sup></button><button type="button" data-c="commerce" aria-pressed="false"><span class="en">Commerce</span><span class="th">ร้านค้าออนไลน์</span><sup>3</sup></button><button type="button" data-c="culture" aria-pressed="false"><span class="en">Culture</span><span class="th">วัฒนธรรม</span><sup>2</sup></button><button type="button" data-c="own" aria-pressed="false"><span class="en">My own</span><span class="th">งานส่วนตัว</span><sup>3</sup></button></div>
+<div class="wall"><a class="wc feat" data-c="media" href="https://www.thaipbs.or.th/verify" target="_blank" rel="noopener">
+<div class="im" data-f="Case 01–02"><img src="assets/real/client-verify.jpg" alt="thaipbs.or.th/verify" loading="lazy" decoding="async"><span class="no">01</span><span class="go" aria-hidden="true">↗</span></div>
+<h3>Thai PBS Verify</h3><p><span class="en">Fact-check site with an AI search assistant</span><span class="th">เว็บตรวจข่าวพร้อม AI ช่วยค้น</span></p><span class="rl"><span class="en">Built the AI chatbot backend and fixed its retrieval</span><span class="th">ทำระบบหลังบ้านของแชตบอต AI และแก้การค้นข้อมูล</span></span></a><a class="wc feat" data-c="media" href="https://policywatch.thaipbs.or.th/home" target="_blank" rel="noopener">
+<div class="im" data-f="Case 04"><img src="assets/works/policywatch-s.jpg" alt="policywatch.thaipbs.or.th" loading="lazy" decoding="async"><span class="no">02</span><span class="go" aria-hidden="true">↗</span></div>
+<h3>Thai PBS Policy Watch</h3><p><span class="en">Public policy tracker</span><span class="th">เว็บจับตานโยบายสาธารณะ</span></p><span class="rl"><span class="en">Developed and maintained it for 30 months</span><span class="th">พัฒนาและดูแลต่อเนื่อง 30 เดือน</span></span></a><a class="wc" data-c="media" href="https://www.thaipbs.or.th/thevisual/" target="_blank" rel="noopener">
+<div class="im"><img src="assets/works/thevisual-s.jpg" alt="thaipbs.or.th/thevisual" loading="lazy" decoding="async"><span class="no">03</span><span class="go" aria-hidden="true">↗</span></div>
+<h3>The Visual by Thai PBS</h3><p><span class="en">Data storytelling</span><span class="th">เล่าเรื่องด้วยข้อมูล (Data Storytelling)</span></p><span class="rl"><span class="en">Maintain and extend</span><span class="th">ดูแลและเพิ่มฟีเจอร์</span></span></a><a class="wc" data-c="media" href="https://readthecloud.co/" target="_blank" rel="noopener">
+<div class="im"><img src="assets/real/thecloud.jpg" alt="readthecloud.co" loading="lazy" decoding="async"><span class="no">04</span><span class="go" aria-hidden="true">↗</span></div>
+<h3>The Cloud</h3><p><span class="en">Magazine with an AI chat on SeedRAG</span><span class="th">นิตยสารที่มีแชต AI บน SeedRAG</span></p><span class="rl"><span class="en">SeedRAG · AI chat</span><span class="th">SeedRAG · แชต AI</span></span></a><a class="wc" data-c="finance" href="https://passiveway.com/" target="_blank" rel="noopener">
+<div class="im"><img src="assets/works/passiveway-s.jpg" alt="passiveway.com" loading="lazy" decoding="async"><span class="no">05</span><span class="go" aria-hidden="true">↗</span></div>
+<h3>Passive Way</h3><p><span class="en">Long-term investing knowledge</span><span class="th">ความรู้การลงทุนระยะยาว</span></p><span class="rl"><span class="en">Built the WordPress theme and maintain the site</span><span class="th">ทำธีม WordPress และดูแลเว็บ</span></span></a><a class="wc" data-c="finance" href="https://jittawealth.com/" target="_blank" rel="noopener">
+<div class="im"><img src="assets/works/jitta-s.jpg" alt="jittawealth.com" loading="lazy" decoding="async"><span class="no">06</span><span class="go" aria-hidden="true">↗</span></div>
+<h3>Jitta Wealth</h3><p><span class="en">Investment platform</span><span class="th">แพลตฟอร์มการลงทุน</span></p><span class="rl"><span class="en">Develop and maintain the website</span><span class="th">พัฒนาและดูแลเว็บไซต์</span></span></a><a class="wc" data-c="finance" href="https://muangthaicap.com/" target="_blank" rel="noopener">
+<div class="im"><img src="assets/works/muangthaicap-s.jpg" alt="muangthaicap.com" loading="lazy" decoding="async"><span class="no">07</span><span class="go" aria-hidden="true">↗</span></div>
+<h3>Muangthai Capital</h3><p><span class="en">Corporate website</span><span class="th">เว็บไซต์องค์กร</span></p><span class="rl"><span class="en">Contributed to development</span><span class="th">ร่วมพัฒนา</span></span></a><a class="wc" data-c="edu" href="https://nida.ac.th/" target="_blank" rel="noopener">
+<div class="im"><img src="assets/works/nida-s.jpg" alt="nida.ac.th" loading="lazy" decoding="async"><span class="no">08</span><span class="go" aria-hidden="true">↗</span></div>
+<h3>NIDA</h3><p><span class="en">Graduate institute</span><span class="th">สถาบันบัณฑิตพัฒนบริหารศาสตร์</span></p><span class="rl"><span class="en">Developed the university’s WordPress site</span><span class="th">พัฒนาเว็บ WordPress ของมหาวิทยาลัย</span></span></a><a class="wc" data-c="edu" href="https://law.nida.ac.th/" target="_blank" rel="noopener">
+<div class="im"><img src="assets/works/nidalaw-s.jpg" alt="law.nida.ac.th" loading="lazy" decoding="async"><span class="no">09</span><span class="go" aria-hidden="true">↗</span></div>
+<h3>NIDA · Graduate School of Law</h3><p><span class="en">Faculty website</span><span class="th">เว็บคณะนิติศาสตร์</span></p><span class="rl"><span class="en">Contributed to development</span><span class="th">ร่วมพัฒนา</span></span></a><a class="wc" data-c="edu" href="https://sikhio.nida.ac.th/" target="_blank" rel="noopener">
+<div class="im"><img src="assets/works/nidasikhio-s.jpg" alt="sikhio.nida.ac.th" loading="lazy" decoding="async"><span class="no">10</span><span class="go" aria-hidden="true">↗</span></div>
+<h3>NIDA · Sikhio Campus</h3><p><span class="en">Campus website</span><span class="th">เว็บวิทยาเขตสีคิ้ว</span></p><span class="rl"><span class="en">Contributed to development</span><span class="th">ร่วมพัฒนา</span></span></a><a class="wc feat" data-c="edu" href="https://www.mytcas.com/" target="_blank" rel="noopener">
+<div class="im" data-f="Case 03"><img src="assets/real/mytcas.jpg" alt="mytcas.com" loading="lazy" decoding="async"><span class="no">11</span><span class="go" aria-hidden="true">↗</span></div>
+<h3>MyTCAS</h3><p><span class="en">University admissions</span><span class="th">ระบบรับสมัครเข้ามหาวิทยาลัย</span></p><span class="rl"><span class="en">Maintain and extend · TCAS68 to 70</span><span class="th">ดูแลและเพิ่มฟีเจอร์ · TCAS68 ถึง 70</span></span></a><a class="wc" data-c="edu" href="https://pmua.or.th/" target="_blank" rel="noopener">
+<div class="im"><img src="assets/works/pmua-s.jpg" alt="pmua.or.th" loading="lazy" decoding="async"><span class="no">12</span><span class="go" aria-hidden="true">↗</span></div>
+<h3>PMU A (บพท.)</h3><p><span class="en">Research funding for area development</span><span class="th">หน่วยบริหารทุนวิจัยเพื่อพัฒนาพื้นที่</span></p><span class="rl"><span class="en">Developed and maintained the WordPress site</span><span class="th">พัฒนาและดูแลเว็บ WordPress</span></span></a><a class="wc feat" data-c="commerce" href="https://www.bbairtrading.com/" target="_blank" rel="noopener">
+<div class="im" data-f="Case 05"><img src="assets/works/bbairtrading-s.jpg" alt="bbairtrading.com" loading="lazy" decoding="async"><span class="no">13</span><span class="go" aria-hidden="true">↗</span></div>
+<h3>BBAIRTRADING</h3><p><span class="en">Air-conditioner store on WooCommerce with a custom theme, 3,328 products</span><span class="th">ร้านแอร์ออนไลน์บน WooCommerce ธีมเฉพาะร้าน สินค้า 3,328 รายการ</span></p><span class="rl"><span class="en">Maintain and extend</span><span class="th">ดูแลและพัฒนา</span></span></a><a class="wc feat" data-c="commerce" href="https://www.bbair.co.th/" target="_blank" rel="noopener">
+<div class="im" data-f="Case 05"><img src="assets/works/bbaircoth-s.jpg" alt="bbair.co.th" loading="lazy" decoding="async"><span class="no">14</span><span class="go" aria-hidden="true">↗</span></div>
+<h3>BBAir</h3><p><span class="en">Air-conditioner store, moved to the studio’s commerce platform (2,901 models)</span><span class="th">ร้านแอร์ออนไลน์ ย้ายขึ้นแพลตฟอร์มร้านค้าของบริษัท (2,901 รุ่น)</span></p><span class="rl"><span class="en">Wrote the migration to the studio’s platform</span><span class="th">เขียนสคริปต์ย้ายเข้าแพลตฟอร์มร้านค้าของบริษัท</span></span></a><a class="wc" data-c="commerce" href="https://lamune.co.th/" target="_blank" rel="noopener">
+<div class="im"><img src="assets/works/lamune-s.jpg" alt="lamune.co.th" loading="lazy" decoding="async"><span class="no">15</span><span class="go" aria-hidden="true">↗</span></div>
+<h3>Lamune Shop</h3><p><span class="en">Art supplies store</span><span class="th">ร้านอุปกรณ์ศิลปะ</span></p><span class="rl"><span class="en">Contributed to development and maintenance</span><span class="th">ร่วมพัฒนาและดูแล</span></span></a><a class="wc" data-c="culture" href="https://bookscape.co/" target="_blank" rel="noopener">
+<div class="im"><img src="assets/works/bookscape-s.jpg" alt="bookscape.co" loading="lazy" decoding="async"><span class="no">16</span><span class="go" aria-hidden="true">↗</span></div>
+<h3>bookscape</h3><p><span class="en">Independent publisher</span><span class="th">สำนักพิมพ์อิสระ</span></p><span class="rl"><span class="en">Contributed to development</span><span class="th">ร่วมพัฒนา</span></span></a><a class="wc" data-c="culture" href="https://ihearband.com/" target="_blank" rel="noopener">
+<div class="im"><img src="assets/works/ihearband-s.jpg" alt="ihearband.com" loading="lazy" decoding="async"><span class="no">17</span><span class="go" aria-hidden="true">↗</span></div>
+<h3>iHearBand</h3><p><span class="en">Wedding and event band</span><span class="th">วงดนตรีงานแต่งและงานอีเวนต์</span></p><span class="rl"><span class="en">Contributed to development</span><span class="th">ร่วมพัฒนา</span></span></a><a class="wc" data-c="own" href="https://jrchanakarn.github.io/mokhwan/" target="_blank" rel="noopener">
+<div class="im"><img src="assets/real/mokhwan.jpg" alt="jrchanakarn.github.io/mokhwan" loading="lazy" decoding="async"><span class="no">18</span><span class="go" aria-hidden="true">↗</span></div>
+<h3>Mokhwan</h3><p><span class="en">PM2.5 smoke model, three.js</span><span class="th">แบบจำลองควัน PM2.5 ด้วย three.js</span></p><span class="rl"><span class="en">Personal project</span><span class="th">โปรเจกต์ส่วนตัว</span></span></a><a class="wc" data-c="own" href="https://jrchanakarn.github.io/deskbit/" target="_blank" rel="noopener">
+<div class="im"><img src="assets/real/deskbit.jpg" alt="jrchanakarn.github.io/deskbit" loading="lazy" decoding="async"><span class="no">19</span><span class="go" aria-hidden="true">↗</span></div>
+<h3>Deskbit</h3><p><span class="en">Pixel office</span><span class="th">ออฟฟิศพิกเซล</span></p><span class="rl"><span class="en">Personal project</span><span class="th">โปรเจกต์ส่วนตัว</span></span></a><a class="wc" data-c="own" href="https://jrchanakarn.github.io/portbit/" target="_blank" rel="noopener">
+<div class="im"><img src="assets/real/portbit.jpg" alt="jrchanakarn.github.io/portbit" loading="lazy" decoding="async"><span class="no">20</span><span class="go" aria-hidden="true">↗</span></div>
+<h3>Portbit</h3><p><span class="en">Mac menu bar app that shows and stops local dev servers</span><span class="th">แอปบนแถบเมนู Mac ดูและปิด dev server ในเครื่อง</span></p><span class="rl"><span class="en">Personal project</span><span class="th">โปรเจกต์ส่วนตัว</span></span></a></div></div></section>
+<section class="sec" style="padding-bottom:0"><div class="wrap"><div class="k"><span class="en">Case studies</span><span class="th">งานเด่น</span></div>
+<h2><span class="en">Five stories I’d walk you through, <em>including what went wrong.</em></span><span class="th">5 เรื่องที่อยากเล่าให้ฟัง <em>พร้อมปัญหาที่เจอ</em></span></h2></div></section>
+<section class="case" id="verify"><div class="wrap">
+<div class="case-h"><div class="num">01</div><div class="k">Thai PBS Verify · thaipbs.or.th/verify</div>
+<div><h2><span class="en">Every page is built in WordPress. <em>Next.js renders it.</em></span><span class="th">ทุกหน้าจัดใน WordPress แล้ว <em>Next.js เป็นตัวแสดงผล</em></span></h2>
+<div class="meta" style="margin-top:18px"><span><span class="en"><b>Frontend lead</b> in a team of six</span><span class="th"><b>lead ฝั่ง frontend</b> ในทีม 6 คน</span></span><span>Headless WordPress · REST · Next.js</span></div></div></div>
+<div class="wp" id="wp">
+ <div class="wp-top"><span class="wp-logo" aria-hidden="true">W</span><button class="wp-ib pri hide-m" type="button" tabindex="-1" aria-hidden="true">+</button><button class="wp-ib hide-m" type="button" tabindex="-1" aria-hidden="true">↶</button><button class="wp-ib hide-m" type="button" tabindex="-1" aria-hidden="true">↷</button><button class="wp-ib on hide-m" type="button" tabindex="-1" aria-hidden="true">☰</button>
+  <div class="wp-doc"><span>หน้าแรก · <span class="en">Page</span><span class="th">หน้า</span></span></div>
+  <button class="wp-btn" type="button" id="wpPrev"><span class="en">Preview</span><span class="th">พรีวิว</span></button><button class="wp-btn up" type="button" id="save" disabled><span class="en">Update</span><span class="th">อัปเดต</span></button></div>
+ <div class="wp-body">
+  <aside class="wp-list"><div class="wp-h"><span class="en">List view</span><span class="th">รายการบล็อก</span></div><ul class="blk" id="blk"></ul></aside>
+  <div class="wp-canvas"><div class="cv" id="cv"></div></div>
+  <aside class="wp-side"><div class="wp-tabs"><span><span class="en">Page</span><span class="th">หน้า</span></span><span class="on"><span class="en">Block</span><span class="th">บล็อก</span></span></div><div id="insp"></div></aside>
+ </div></div>
+<div class="wp-flow"><p class="say"><span class="en">Change a title, the columns or the category, or drag a block, and the draft updates instantly. Click <b>Update</b> to send it over REST, and the live page follows.</span><span class="th">ลองแก้ชื่อ จำนวนคอลัมน์ หมวด หรือลากสลับบล็อก ฉบับร่างเปลี่ยนทันที กด <b>อัปเดต</b> แล้วส่งผ่าน REST หน้าเว็บจริงจะเปลี่ยนตาม</span></p>
+ <div class="pp" aria-hidden="true"><div class="pipe"><i id="pk"></i></div><span><b>REST API</b><br>/root/v2/pages/home</span><div class="pipe"><i id="pk2"></i></div></div>
+ <div class="lv"><div class="ed-bar"><span>thaipbs.or.th/verify</span><b id="st">Live</b></div><div class="pg"><div class="in" id="pg"></div></div></div></div>
+<div class="hint">✎ <span class="en">A simplified redraw of the real editor. Block names and settings come from the code.</span><span class="th">วาดจำลองจากตัวแก้หน้าจริงแบบย่อ ชื่อบล็อกและตัวเลือกมาจากโค้ดจริง</span></div>
+<div class="cols" style="margin-top:60px"><div class="story">
+<p><span class="en">The newsroom builds its own pages. Every page in WordPress, Thai and English, is made of blocks: our own <b>Verify Blocks</b>, GenerateBlocks and plain Gutenberg. WordPress sends the blocks and their CSS over a REST API, and the Next.js frontend turns them into the page.</span><span class="th">ทีมข่าวจัดหน้าเองได้ ทุกหน้าใน WordPress ทั้งไทยและอังกฤษประกอบจากบล็อก ทั้ง <b>Verify Blocks</b> ที่ทีมสร้างเอง GenerateBlocks และบล็อก Gutenberg ปกติ WordPress ส่งบล็อกพร้อม CSS ผ่าน REST API แล้ว Next.js ประกอบเป็นหน้าเว็บ</span></p>
+<p><span class="en">So a new campaign page needs an editor, not a developer. Changes go live within about a minute, and a draft can be previewed before it is published.</span><span class="th">หน้าแคมเปญใหม่จึงใช้แค่บรรณาธิการ ไม่ต้องรอนักพัฒนา แก้แล้วขึ้นเว็บภายในราว 1 นาที และพรีวิวฉบับร่างก่อนเผยแพร่ได้</span></p>
+<p><span class="en">The team also adapted the site to IFCN’s standards. My part: the corrections log and the AI-use note on each fact-check.</span><span class="th">ทีมยังปรับเว็บตามเกณฑ์ IFCN ส่วนของผมคือบันทึกการแก้ไขข่าว และหมายเหตุการใช้ AI ในทุกข่าวตรวจสอบ</span></p></div>
+<ul class="facts"><li><span class="v">60</span><span class="d"><span class="en">pages in the CMS, Thai and English, built the same way</span><span class="th">หน้าในระบบ ทั้งไทยและอังกฤษ จัดด้วยวิธีเดียวกัน</span></span></li>
+<li><span class="v">38</span><span class="d"><span class="en">custom Verify Blocks, built by the team</span><span class="th">Verify Blocks ที่ทีมสร้างเอง</span></span></li>
+<li><span class="v">~1<small style="font-size:.5em"> <span class="en">min</span><span class="th">นาที</span></small></span><span class="d"><span class="en">from Update to live · instant preview</span><span class="th">จากกดอัปเดตถึงขึ้นเว็บ · พรีวิวเห็นทันที</span></span></li></ul></div>
+<div class="fixes">
+<div class="fix"><div class="p"><span class="en">Problem</span><span class="th">ปัญหา</span></div><h4><span class="en">A heavy homepage</span><span class="th">หน้าแรกหนัก</span></h4><p><span class="en">Chart data was loaded with every page.</span><span class="th">ข้อมูลกราฟติดมากับทุกการโหลดหน้า</span></p>
+<div class="s"><span class="en">Fix</span><span class="th">วิธีแก้</span></div><p><span class="en">Moved the chart data to its own cached endpoint, loaded each block’s code only where it’s used, and deferred sections not yet on screen. The page is back under 2 MB.</span><span class="th">แยกเป็น endpoint ที่มีแคช โหลดโค้ดเฉพาะบล็อกที่หน้านั้นใช้ และยังไม่โหลดส่วนที่ยังไม่เข้าจอ หน้ากลับมาต่ำกว่า 2 MB</span></p></div>
+<div class="fix"><div class="p"><span class="en">Problem</span><span class="th">ปัญหา</span></div><h4><span class="en">The CDN dropped cookies</span><span class="th">CDN ตัด cookie ทิ้ง</span></h4><p><span class="en">The site could not tell who was signed in.</span><span class="th">เว็บรู้ไม่ได้ว่าใครล็อกอินอยู่</span></p>
+<div class="s"><span class="en">Fix</span><span class="th">วิธีแก้</span></div><p><span class="en">Sent a verified ID token in the request body so the proxy knows who the user is.</span><span class="th">ส่ง ID token ที่ตรวจแล้วไปใน body ให้ proxy รู้ว่าเป็นใคร</span></p></div>
+<div class="fix"><div class="p"><span class="en">Problem</span><span class="th">ปัญหา</span></div><h4><span class="en">Not everyone could read it</span><span class="th">บางคนอ่านไม่สะดวก</span></h4><p><span class="en">Low contrast, small tap targets, links distinguished only by colour.</span><span class="th">สีตัวอักษรจาง ปุ่มกดเล็ก และลิงก์ที่แยกได้ด้วยสีอย่างเดียว</span></p>
+<div class="s"><span class="en">Fix</span><span class="th">วิธีแก้</span></div><p><span class="en">Rebuilt the accessibility panel (text size, line spacing, colour-blind modes, dark and high contrast, read aloud with a Thai voice) and fixed contrast, tap sizes and links to WCAG AA.</span><span class="th">ทำแผงช่วยการเข้าถึงใหม่ (ขนาดตัวอักษร ระยะบรรทัด โหมดตาบอดสี โหมดมืดและคอนทราสต์สูง อ่านออกเสียงด้วยเสียงภาษาไทย) และแก้คอนทราสต์ ขนาดปุ่ม กับลิงก์ตามเกณฑ์ WCAG AA</span></p></div></div>
+</div></section>
+<section class="case" id="verify-ai"><div class="wrap">
+<div class="case-h"><div class="num">02</div><div class="k">Thai PBS Verify · AI Chat + AI Search Summary</div>
+<div><h2><span class="en">An AI that answers <em>only from fact-checks.</em></span><span class="th">AI ที่ตอบ <em>จากข่าวที่ตรวจแล้วเท่านั้น</em></span></h2>
+<div class="meta" style="margin-top:18px"><span><span class="en"><b>Built the AI backend</b></span><span class="th"><b>สร้าง backend ของ AI</b></span></span><span>FastAPI · Gemini · pgvector · SSE · LINE</span><span><span class="en">Live since 2025</span><span class="th">ใช้งานจริงตั้งแต่ 2568</span></span></div></div></div>
+<figure class="xr" id="xr"><div class="xr-bar"><i></i><i></i><i></i><span>thaipbs.or.th/verify</span></div>
+<div class="xr-v"><img src="assets/real/x-verify-desktop.jpg" alt="Screenshot of thaipbs.or.th/verify" decoding="async" loading="lazy">
+<div class="xr-bp" aria-hidden="true"><img src="assets/real/x-verify-desktop.jpg" alt="" loading="lazy"><svg viewBox="0 0 1400 875" preserveAspectRatio="none"><rect x="146" y="398" width="1000" height="42" rx="6"/><rect x="146" y="456" width="1110" height="384" rx="6"/><rect x="1096" y="786" width="292" height="82" rx="6"/><rect x="2" y="404" width="44" height="60" rx="6"/></svg><div class="xr-lab" style="left:10.43%;top:51.43%"><b>1</b><span class="xt"><span class="en">Next.js frontend · TH/EN · BFF proxy</span><span class="th">หน้าเว็บ Next.js · TH/EN · BFF proxy</span></span></div><div class="xr-lab" style="left:50.07%;top:74.06%;transform:translate(-50%,-50%)"><b>2</b><span class="xt"><span class="en">ClaimReview markup, so search engines read each verdict</span><span class="th">ClaimReview ให้เครื่องมือค้นหาอ่านผลตรวจได้</span></span></div><div class="xr-lab" style="right:0.86%;bottom:11.31%"><b>3</b><span class="xt"><span class="en">AI chatbot: FastAPI + Gemini, 7 retrieval tools, pgvector, SSE streaming</span><span class="th">แชตบอต AI: FastAPI + Gemini, เครื่องมือค้นข้อมูล 7 ตัว, pgvector, SSE streaming</span></span></div><div class="xr-lab" style="left:3.4%;top:38.2%"><b>4</b><span class="xt"><span class="en">Accessibility panel, rebuilt: text size, colour-blind modes, read aloud in Thai</span><span class="th">แผงช่วยการเข้าถึงที่ทำใหม่: ขนาดตัวอักษร โหมดตาบอดสี อ่านออกเสียงภาษาไทย</span></span></div></div>
+<div class="xr-ring" aria-hidden="true"></div>
+<button class="btn g xr-tog" type="button" id="xrt" aria-pressed="false" style="background:var(--bg)"><span class="en">Show all</span><span class="th">ดูทั้งหมด</span></button></div></figure>
+<ol class="xr-leg"><li><b>1</b><span><span class="en">Next.js frontend · TH/EN · BFF proxy</span><span class="th">หน้าเว็บ Next.js · TH/EN · BFF proxy</span></span></li><li><b>2</b><span><span class="en">ClaimReview markup, so search engines read each verdict</span><span class="th">ClaimReview ให้เครื่องมือค้นหาอ่านผลตรวจได้</span></span></li><li><b>3</b><span><span class="en">AI chatbot: FastAPI + Gemini, 7 retrieval tools, pgvector, SSE streaming</span><span class="th">แชตบอต AI: FastAPI + Gemini, เครื่องมือค้นข้อมูล 7 ตัว, pgvector, SSE streaming</span></span></li><li><b>4</b><span><span class="en">Accessibility panel, rebuilt: text size, colour-blind modes, read aloud in Thai</span><span class="th">แผงช่วยการเข้าถึงที่ทำใหม่: ขนาดตัวอักษร โหมดตาบอดสี อ่านออกเสียงภาษาไทย</span></span></li></ol>
+<div class="hint">◎ <span class="dk"><span class="en">Move your mouse over the screen to see what’s underneath.</span><span class="th">เลื่อนเมาส์บนหน้าจอเพื่อดูสิ่งที่อยู่ข้างใต้</span></span><span class="mb"><span class="en">Each number matches a part of the real page.</span><span class="th">ตัวเลขแต่ละจุดตรงกับส่วนบนหน้าเว็บจริง</span></span></div>
+<h3 class="sub-h"><small><span class="en">THE PATH</span><span class="th">เส้นทาง</span></small><span class="en">One question, start to finish</span><span class="th">คำถาม 1 ข้อ ตั้งแต่ต้นจนจบ</span></h3>
+<div class="qp" id="qp"><div class="n"><span class="dot">1</span><h5><span class="en">Question</span><span class="th">คำถาม</span></h5><p><span class="en">A reader types in Thai or English, in the chat or the search box.</span><span class="th">ผู้อ่านพิมพ์ไทยหรืออังกฤษ ในแชตหรือช่องค้นหา</span></p></div><div class="n"><span class="dot">2</span><h5><span class="en">Cache</span><span class="th">แคช</span></h5><p><span class="en">A question asked before is answered from the semantic cache.</span><span class="th">คำถามที่เคยถามแล้ว ตอบจาก semantic cache ได้เลย</span></p><span class=side><span class="en">cache hit: instant answer</span><span class="th">เจอในแคช: ตอบทันที</span></span></div><div class="n"><span class="dot">3</span><h5><span class="en">Gemini</span><span class="th">Gemini</span></h5><p><span class="en">Function calling decides which tools to use.</span><span class="th">ใช้ function calling เลือกว่าจะเรียกเครื่องมือตัวไหน</span></p></div><div class="n"><span class="dot">4</span><h5><span class="en">7 tools</span><span class="th">เครื่องมือ 7 ตัว</span></h5><p><span class="en">Retrieval over the fact-check archive in pgvector.</span><span class="th">ค้นคลังข่าวตรวจสอบใน pgvector</span></p></div><div class="n"><span class="dot">5</span><h5><span class="en">Stream</span><span class="th">ทยอยตอบ</span></h5><p><span class="en">The answer streams in over SSE, word by word.</span><span class="th">คำตอบทยอยขึ้นทีละส่วนผ่าน SSE</span></p></div><div class="n"><span class="dot">6</span><h5><span class="en">Answer</span><span class="th">คำตอบ</span></h5><p><span class="en">With links to the original fact-checks. Also on LINE.</span><span class="th">พร้อมลิงก์ไปข่าวตรวจสอบต้นทาง ใช้ใน LINE ได้ด้วย</span></p></div></div>
+<div class="ask"><span class="q" id="qq">“<span class="en">Is this AstraZeneca rumour true?</span><span class="th">ข่าววัคซีน AstraZeneca นี้จริงไหม</span>”</span><button class="btn" type="button" id="askb"><span class="en">Ask</span><span class="th">ถาม</span> <i>→</i></button></div>
+<div class="big" id="big"><div class="fig"><s>78%</s> → <b><span data-to="28">28</span>%</b></div>
+<div><p style="font-size:18px"><span class="en">Irrelevant results in the top five, measured on 53 real questions.</span><span class="th">ผลที่ไม่เกี่ยวใน 5 อันดับแรก วัดจากคำถามจริง 53 ข้อ</span></p>
+<p class="mut" style="font-size:15px;margin:8px 0 18px"><span class="en">Fix: embedded the question as a query instead of a document, and tuned the threshold.</span><span class="th">วิธีแก้: embed คำถามแบบ query แทน document และปรับ threshold</span></p>
+<div class="bars"><div class="bar"><span><span class="en">before</span><span class="th">ก่อน</span></span><span class="tr"><i style="--w:78%"></i></span><span>78%</span></div>
+<div class="bar af"><span><span class="en">after</span><span class="th">หลัง</span></span><span class="tr"><i style="--w:28%"></i></span><span>28%</span></div></div></div></div>
+<div class="fixes">
+<div class="fix"><div class="p"><span class="en">Problem</span><span class="th">ปัญหา</span></div><h4><span class="en">Answers looked frozen</span><span class="th">คำตอบดูค้าง</span></h4><div class="s"><span class="en">Fix</span><span class="th">วิธีแก้</span></div><p><span class="en">Found the buffering that was holding SSE back, so words now stream as they’re generated.</span><span class="th">หา SSE buffering ที่ขวางอยู่ คำตอบจึงทยอยขึ้นทันทีที่ AI สร้าง</span></p></div>
+<div class="fix"><div class="p"><span class="en">Problem</span><span class="th">ปัญหา</span></div><h4><span class="en">Costs could spiral</span><span class="th">ค่าใช้จ่ายอาจบานปลาย</span></h4><div class="s"><span class="en">Fix</span><span class="th">วิธีแก้</span></div><p><span class="en">Added a per-user and per-IP quota that fails open, so a glitch never locks readers out.</span><span class="th">โควตาตามผู้ใช้หรือ IP แบบ fail-open ระบบสะดุดเมื่อไรผู้อ่านก็ยังใช้ได้</span></p></div>
+<div class="fix"><div class="p"><span class="en">Problem</span><span class="th">ปัญหา</span></div><h4><span class="en">What if the AI is down?</span><span class="th">ถ้า AI ล่มล่ะ</span></h4><div class="s"><span class="en">Fix</span><span class="th">วิธีแก้</span></div><p><span class="en">The search summary uses search results only, and falls back to a plain summary when the model fails.</span><span class="th">สรุปในหน้าค้นหาใช้แค่ผลค้นหา และมีสรุปสำรองขึ้นแทนเมื่อโมเดลล่ม</span></p></div></div>
+</div></section><section class="case" id="mytcas"><div class="wrap">
+<div class="case-h"><div class="num">03</div><div class="k">MyTCAS · mytcas.com</div>
+<div><h2><span class="en">Students are watching. <em>Test it before they do.</em></span><span class="th">นักเรียนทั้งประเทศรอดูอยู่ <em><span class="nw">เทสก่อน</span>พวกเขาเจอ</em></span></h2>
+<div class="meta" style="margin-top:18px"><span><span class="en"><b>Maintain and extend</b> · TCAS68 to 70</span><span class="th"><b>ดูแลและเพิ่มฟีเจอร์</b> · TCAS68 ถึง 70</span></span><span>Astro · Node 24 · Playwright</span></div></div></div>
+<div class="cols" style="margin-bottom:50px"><div class="story">
+<p><span class="en">Thailand’s university-admissions site. I joined after launch and have shipped its updates since: fast pages, preview protection for unreleased results, search that ignores Thai prefixes and numerals.</span><span class="th">เว็บรับสมัครเข้ามหาวิทยาลัยของประเทศ ผมเข้ามาหลังเว็บเปิดแล้ว และดูแลการอัปเดตตั้งแต่นั้น ทั้งทำให้หน้าโหลดเร็ว กันหน้าที่ยังไม่ประกาศไม่ให้คนนอกเห็น และค้นสนามสอบได้โดยไม่สนคำนำหน้าหรือเลขไทย</span></p>
+<p><span class="en">Before applications opened for the TGAT/TPAT exams, I built an end-to-end test run of the whole flow. Later, before seat cards were released, I checked the cards and caught an outdated card design.</span><span class="th">ก่อนเปิดระบบสมัครสอบ TGAT/TPAT ผมทำชุดเทส end-to-end ครอบทั้ง flow · ก่อนประกาศบัตรที่นั่งสอบ ผมตรวจบัตรและจับแบบบัตรปีเก่าได้ก่อนเปิดให้ดู</span></p></div>
+<ul class="facts"><li><span class="v">41</span><span class="d"><span class="en">test cases for the exam application</span><span class="th">เคสทดสอบระบบสมัครสอบ</span></span></li>
+<li><span class="v">17</span><span class="d"><span class="en">of them edge cases: malformed API calls, opening someone else’s form, repeated refreshes, submitting right at the deadline</span><span class="th">ในนั้นเป็นท่าแปลก เช่น ยิง API ผิดรูป เปิดใบของคนอื่น รีเฟรชซ้ำ และขอบเวลาปิดรับ</span></span></li>
+<li><span class="v">180</span><span class="d"><span class="en">recorded runs</span><span class="th">รอบที่รันและเก็บผลไว้</span></span></li></ul></div>
+<div class="pl"><div><small>01</small><h5><span class="en">The manual</span><span class="th">คู่มือ</span></h5><p><span class="en">Start from the official application guide.</span><span class="th">เริ่มจากคู่มือการสมัครฉบับจริง</span></p></div><div><small>02</small><h5><span class="en">Cases</span><span class="th">เขียนเคส</span></h5><p><span class="en">Claude reads it, maps every flow and drafts test cases, including ones likely to break things.</span><span class="th">ให้ Claude อ่าน สำรวจทุก flow แล้วร่างเคส รวมท่าที่น่าจะเจอบั๊ก</span></p></div><div><small>03</small><h5><span class="en">Playwright</span><span class="th">Playwright</span></h5><p><span class="en">Clicks through each case like a real applicant.</span><span class="th">กดผ่านทุกเคสเหมือนผู้สมัครจริง</span></p></div><div><small>04</small><h5><span class="en">Evidence</span><span class="th">หลักฐาน</span></h5><p><span class="en">A screenshot of every step, plus a video, a trace and the PDF.</span><span class="th">ภาพทุกขั้น วิดีโอ trace และ PDF</span></p></div><div><small>05</small><h5><span class="en">Report</span><span class="th">รายงาน</span></h5><p><span class="en">A web report and a PDF for the team, before launch.</span><span class="th">รายงานเป็นเว็บและ PDF ให้ทีมก่อนเปิดระบบ</span></p></div></div>
+<div class="rep"><div class="stack" id="stack">
+<div class="sheet" data-i="0"><div class="hd"><span>TCAS70 · E2E REPORT</span><span>3 / 3</span></div><span class="stamp"><span class="en">Caught</span><span class="th">จับได้</span></span>
+<h4><span class="en">A bug caught on staging, three weeks before launch.</span><span class="th">จับบั๊กได้บน staging ก่อนวันจริง 3 สัปดาห์</span></h4><p><span class="en">Sent to the team with the evidence attached, before any student could hit it.</span><span class="th">ส่งให้ทีมพร้อมหลักฐาน ก่อนนักเรียนคนไหนจะเจอ</span></p></div>
+<div class="sheet" data-i="1"><div class="hd"><span><span class="en">CASE · LATE APPLICATION</span><span class="th">เคส · สมัครล่าช้า</span></span><span>2 / 3</span></div>
+<h4><span class="en">Every step leaves proof.</span><span class="th">ทุกขั้นมีหลักฐาน</span></h4><p><span class="en">Each step is captured, so anyone on the team can replay what happened.</span><span class="th">เก็บภาพทุกขั้น ใครในทีมก็ย้อนดูได้ว่าเกิดอะไรขึ้น</span></p>
+<ol class="steps"><li><i></i><span>01 · <span class="en">sign in</span><span class="th">ล็อกอิน</span></span></li><li><i></i><span>02 · <span class="en">choose exams</span><span class="th">เลือกวิชา</span></span></li><li><i></i><span>03 · <span class="en">pay slip</span><span class="th">ใบชำระเงิน</span></span></li></ol>
+<div class="ev"><span>screenshot</span><span>video</span><span>trace</span><span>PDF</span></div></div>
+<div class="sheet" data-i="2"><div class="hd"><span>TCAS70 · E2E REPORT</span><span>1 / 3</span></div>
+<h4><span class="en">41 cases, 17 of them edge cases.</span><span class="th">41 เคส ในนั้นท่าแปลก 17 เคส</span></h4><p><span class="en">Normal applications, full end-to-end runs, late applications and edge cases.</span><span class="th">สมัครปกติ สมัครจริงจนจบ สมัครล่าช้า และท่าแปลก</span></p>
+<div class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="e"></i><i class="e"></i><i class="e"></i><i class="e"></i><i class="e"></i><i class="e"></i><i class="e"></i><i class="e"></i><i class="e"></i><i class="e"></i><i class="e"></i><i class="e"></i><i class="e"></i><i class="e"></i><i class="e"></i><i class="e"></i><i class="e"></i></div>
+<div class="lg"><span style="--c:#2F6B4F"><span class="en">normal and full flow</span><span class="th">ปกติและครบ flow</span></span><span style="--c:#8A5A2B"><span class="en">edge cases</span><span class="th">ท่าแปลก</span></span></div></div>
+</div><div><p class="mut" style="font-size:18px"><span class="en">A redrawn copy of the report the team received. Click to turn the page.</span><span class="th">รายงานที่ทีมได้รับจริง วาดใหม่ กดที่หน้ากระดาษเพื่อพลิก</span></p>
+<button class="btn g flipbtn" type="button" id="flip"><span class="en">Turn the page</span><span class="th">พลิกหน้า</span> <i>↻</i></button></div></div>
+</div></section><section class="case" id="policywatch"><div class="wrap">
+<div class="case-h"><div class="num">04</div><div class="k">Thai PBS Policy Watch · policywatch.thaipbs.or.th</div><div></div></div>
+<div class="pw"><div class="shot"><img src="assets/real/client-policywatch.jpg" alt="Thai PBS Policy Watch" loading="lazy"></div>
+<div><div class="k"><span class="en">Headless WordPress · Next.js</span><span class="th">Headless WordPress · Next.js</span></div>
+<h3><span class="en">Stable, patched, <em>never left behind.</em></span><span class="th">เสถียร ปลอดภัย <em>อัปเดตทันเสมอ</em></span></h3>
+<p class="mut" style="margin:14px 0 6px"><span class="en">Built on headless WordPress and Next.js, and maintained for 30 consecutive months.</span><span class="th">พัฒนาด้วย headless WordPress และ Next.js และดูแลต่อเนื่อง 30 เดือน</span></p>
+<ul><li><span class="en"><b>Stable:</b> pages still load when the backend is slow or down</span><span class="th"><b>เสถียร:</b> backend ช้าหรือล่ม หน้าเว็บก็ยังโหลดได้</span></li>
+<li><span class="en"><b>Patched:</b> pentest findings fixed, Next.js security releases applied</span><span class="th"><b>ปลอดภัย:</b> แก้ตามผล pentest และลงแพตช์ความปลอดภัยของ Next.js</span></li><li><span class="en"><b>Up to date:</b> React 19, sign-in moved to Logto (OIDC)</span><span class="th"><b>อัปเดตทัน:</b> อัปเดตเป็น React 19 และย้ายระบบล็อกอินไป Logto (OIDC)</span></li></ul></div></div>
+</div></section><section class="case" id="bbair"><div class="wrap">
+<div class="case-h"><div class="num">05</div><div class="k"><span>BBAir · bbair.co.th · <span class="en">air-conditioner store</span><span class="th">ร้านแอร์ออนไลน์</span></span></div>
+<div><h2><span class="en">Big catalogue, three builds, <em>one direction.</em></span><span class="th">สินค้าเยอะ 3 ระบบ <em><span class="nw">ทางเดียวกัน</span></em></span></h2>
+<div class="meta" style="margin-top:18px"><span>WordPress · WooCommerce · Python</span><span><span class="en">Co-developed the studio’s commerce platform</span><span class="th">ร่วมพัฒนาแพลตฟอร์มร้านค้าของบริษัท</span></span></div></div></div></div>
+<div class="hz" id="hz"><div class="hz-track" id="hzt">
+<article class="stg"><div><span class="yr"><span class="en">STAGE 1 · sister shop bbairtrading.com, still on WooCommerce</span><span class="th">ช่วง 1 · ร้านพี่น้อง bbairtrading.com ยังใช้ WooCommerce</span></span><h3><span class="en">WooCommerce on the studio’s Seed theme</span><span class="th">WooCommerce บนธีม Seed ของบริษัท</span></h3>
+<p><span class="en">The studio’s Seed theme, with a child theme made for this shop. 3,328 products, kept fast and safe to update.</span><span class="th">ใช้ธีม Seed ของบริษัท แล้วทำ child theme เฉพาะร้านนี้ สินค้า 3,328 รายการ แต่ยังเร็วและอัปเดตได้ปลอดภัย</span></p>
+<ul><li><span class="en">Cached the brand section on the homepage</span><span class="th">ทำแคชส่วนแบรนด์ในหน้าแรก</span></li><li><span class="en">Order emails and PDF tax invoices</span><span class="th">อีเมลยืนยันออเดอร์และใบกำกับภาษี PDF</span></li></ul></div>
+<div class="shot"><img src="assets/works/bbairtrading-s.jpg" alt="bbairtrading.com" loading="lazy"></div></article>
+<article class="stg"><div><span class="yr"><span class="en">STAGE 2 · bbair.co.th · 2024 to 2026</span><span class="th">ช่วง 2 · bbair.co.th · 2567 ถึง 2569</span></span><h3><span class="en">WooCommerce got heavy, so we built our own shop</span><span class="th">WooCommerce หนักจนช้า เลยเขียนร้านเอง</span></h3>
+<p><span class="en">With this many products, WooCommerce slowed the site down, so we built a custom store on WordPress instead.</span><span class="th">พอสินค้าเยอะ WooCommerce ทำให้เว็บช้า เราจึงเขียนระบบร้านเองบน WordPress โดยไม่ใช้ WooCommerce</span></p>
+<ul><li><span class="en">Own order API, checkout and “my orders”</span><span class="th">order API, checkout และหน้า “ออเดอร์ของฉัน” เขียนเอง</span></li><li><span class="en">Built and kept running for nearly three years</span><span class="th">สร้างและดูแลต่อเนื่องเกือบ 3 ปี</span></li></ul></div>
+<div class="shot"><img src="assets/works/bbaircoth-s.jpg" alt="bbair.co.th" loading="lazy"></div></article>
+<article class="stg s3"><div><span class="yr"><span class="en">STAGE 3 · bbair.co.th · live Dec 2026</span><span class="th">ช่วง 3 · bbair.co.th · ใช้งานจริง ธ.ค. 2569</span></span><h3><span class="en">Moved onto the studio’s commerce platform</span><span class="th">ย้ายขึ้นแพลตฟอร์มร้านค้าของบริษัท</span></h3>
+<p><span class="en">BBAir left WordPress for a platform I co-developed. I wrote the Python migration and re-ran it until there were no differences: 444 series, 2,901 models.</span><span class="th">BBAir ย้ายออกจาก WordPress ขึ้นแพลตฟอร์มที่ผมร่วมพัฒนา ผมเขียน migration ด้วย Python แล้วรันซ้ำจนข้อมูลไม่ต่างกันเลย 444 ซีรีส์ 2,901 รุ่น</span></p>
+<span class="tag"><span class="en">Staging results before cutover</span><span class="th">ผลบน staging ก่อนย้ายจริง</span></span></div>
+<div class="nums"><div><b data-to="2901">2,901</b><span><span class="en">models moved</span><span class="th">รุ่นที่ย้าย</span></span></div><div><b data-to="0">0</b><span><span class="en">differences on re-run</span><span class="th">ข้อมูลต่างกันเมื่อรันซ้ำ</span></span></div>
+<div><b data-to="582">582</b><span><span class="en">SEO redirects</span><span class="th">redirect เพื่อ SEO</span></span></div><div><b>668/668</b><span><span class="en">pages kept their SEO</span><span class="th">หน้าที่ SEO ยังอยู่ครบ</span></span></div>
+<div><b>1,525/1,525</b><span><span class="en">links checked</span><span class="th">ลิงก์ที่ตรวจแล้ว</span></span></div><div><b>25.3<small style="font-size:.45em"> <span class="en">min</span><span class="th">นาที</span></small></b><span><span class="en">cutover drill</span><span class="th">ซ้อมย้ายระบบ</span></span></div></div></article>
+</div><div class="hz-prog" aria-hidden="true"><i id="hzp"></i></div></div></section>
 
-      header { display: flex; gap: 24px; align-items: center; margin: 24px 0 52px; }
-      .avatar { width: 96px; height: 96px; flex: none; border: 4px solid var(--espresso); box-shadow: 6px 6px 0 var(--espresso); object-fit: cover; }
-      h1 { font: 700 clamp(40px, 7vw, 60px) / 1 "Chakra Petch", sans-serif; margin: 0 0 10px; }
-      header p { margin: 0; max-width: 54ch; font-size: 17px; line-height: 1.7; color: var(--ink-soft); }
-
-      /* every cartridge as tall as the tallest, so they stand level on the shelf */
-      .shelf { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; padding: 0 12px; }
-      .slot { display: flex; flex-direction: column; }
-      .plank { height: 22px; background: var(--oak); border-bottom: 8px solid var(--oak-dark); box-shadow: 0 14px 0 rgba(46, 31, 23, 0.12); }
-      .shelf + .plank { margin-bottom: 56px; }
-
-      .cart {
-        flex: 1; display: flex; flex-direction: column; text-decoration: none; background: var(--espresso); color: var(--label);
-        border-radius: 12px 12px 4px 4px; padding: 16px 14px 18px; transition: transform 0.15s;
-      }
-      /* the grip ridges on top of a cartridge */
-      .cart::before { content: ""; display: block; height: 10px; margin: -4px 18px 12px; background: repeating-linear-gradient(90deg, var(--espresso-soft) 0 6px, transparent 6px 10px); }
-      .cart:hover { transform: translateY(-8px); }
-      .label { background: var(--label); padding: 6px; border-radius: 4px; }
-      .label img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; object-position: top; }
-      .label h2 { font: 700 21px "Chakra Petch", sans-serif; color: var(--espresso); margin: 0; padding: 8px 4px 2px; }
-      .cart p { font-size: 15px; line-height: 1.6; margin: 12px 2px; color: var(--cream-text); }
-      .chips { display: flex; gap: 6px; flex-wrap: wrap; margin-top: auto; }
-      .chip { font-size: 13px; padding: 2px 8px; border-radius: 3px; background: var(--espresso-soft); color: var(--sign); }
-
-      .pins { display: flex; gap: 18px; flex-wrap: wrap; align-items: center; padding: 0 12px 18px; }
-      .pin {
-        height: 58px; min-width: 58px; display: flex; align-items: center; justify-content: center; gap: 10px;
-        border-radius: 30px; background: var(--sign); border: 3px solid var(--espresso); box-shadow: 3px 3px 0 var(--espresso);
-        font: 700 16px "Chakra Petch", "IBM Plex Sans Thai", sans-serif; text-decoration: none;
-      }
-      .pin.kofi { padding: 0 20px 0 16px; background: #fff3d6; }
-      .pin:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--espresso); }
-      .icon { width: 24px; height: 24px; flex: none; }
-
-      /* tablets: two cartridges per shelf, a plank under each pair */
-      @media (min-width: 761px) and (max-width: 940px) {
-        .shelf { grid-template-columns: repeat(2, 1fr); gap: 0 28px; }
-        .slot::after { content: ""; display: block; height: 18px; margin: 0 -14px 40px; background: var(--oak); border-bottom: 6px solid var(--oak-dark); }
-        .shelf + .plank { display: none; }
-      }
-      @media (max-width: 760px) {
-        main { padding-top: 72px; }
-        header { flex-direction: column; align-items: flex-start; margin-top: 0; }
-        .shelf { grid-template-columns: 1fr; gap: 0; padding: 0; }
-        /* one plank under each cartridge instead of a single long shelf */
-        .slot { padding: 0 12px; }
-        .slot::after { content: ""; display: block; height: 18px; margin: 0 -12px 40px; background: var(--oak); border-bottom: 6px solid var(--oak-dark); }
-        .shelf + .plank { display: none; }
-      }
-      @media (prefers-reduced-motion: reduce) {
-        .cart { transition: none; }
-        .cart:hover, .pin:hover { transform: none; }
-      }
-    </style>
-  </head>
-  <body>
-    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
-      <symbol id="i-github" viewBox="0 0 16 16"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></symbol>
-      <symbol id="i-kofi" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 8h13v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M17 9h1.5a2.5 2.5 0 0 1 0 5H17"/></g><path fill="currentColor" d="M10.5 15.2 8.3 13a1.4 1.4 0 0 1 2.2-1.7 1.4 1.4 0 0 1 2.2 1.7z"/></symbol>
-    </svg>
-
-    <main>
-      <button id="lang" type="button"><span data-lang="en" lang="th">ภาษาไทย</span><span data-lang="th" lang="en">English</span></button>
-
-      <header>
-        <img class="avatar" src="img/avatar.jpg" alt="" width="96" height="96" />
-        <div>
-          <h1>Junior</h1>
-          <p>
-            <span data-lang="en">I build small apps: a pixel office for your AI coding sessions, a menu bar app for your dev servers, grid puzzle games, and a smoke-plume simulator for open burning.</span>
-            <span data-lang="th">ผมทำแอปเล็กๆ: ออฟฟิศพิกเซลสำหรับเซสชัน AI ที่ช่วยเขียนโค้ด แอปดู dev server บน menu bar เกมปริศนาตาราง และตัวจำลองควันจากการเผาในที่โล่ง</span>
-          </p>
-        </div>
-      </header>
-
-      <div class="shelf">
-        <div class="slot">
-          <a class="cart" href="https://jrchanakarn.github.io/deskbit/">
-            <div class="label">
-              <img src="img/deskbit.jpg" style="object-position: 85% 40%" alt="" width="720" height="378" loading="lazy" />
-              <h2>Deskbit</h2>
-            </div>
-            <p>
-              <span data-lang="en">A pixel office for your Claude Code sessions. Every session is a little worker at a desk.</span>
-              <span data-lang="th">ออฟฟิศพิกเซลสำหรับเซสชัน Claude Code ทุกเซสชันคือพนักงานตัวจิ๋วที่นั่งประจำโต๊ะ</span>
-            </p>
-            <div class="chips">
-              <span class="chip"><span data-lang="en">Mac app</span><span data-lang="th">แอป Mac</span></span>
-              <span class="chip"><span data-lang="en">Free</span><span data-lang="th">ฟรี</span></span>
-            </div>
-          </a>
-        </div>
-        <div class="slot">
-          <a class="cart" href="https://jrchanakarn.github.io/portbit/">
-            <div class="label">
-              <img src="img/portbit.jpg" alt="" width="720" height="540" loading="lazy" />
-              <h2>Portbit</h2>
-            </div>
-            <p>
-              <span data-lang="en">See every dev server running on your Mac from the menu bar, who started it, and stop it in one click.</span>
-              <span data-lang="th">ดู dev server ทุกตัวที่เปิดอยู่ในเครื่องจาก menu bar รู้ว่าใครเปิด และสั่งปิดได้ในคลิกเดียว</span>
-            </p>
-            <div class="chips">
-              <span class="chip"><span data-lang="en">Mac app</span><span data-lang="th">แอป Mac</span></span>
-              <span class="chip"><span data-lang="en">Free</span><span data-lang="th">ฟรี</span></span>
-            </div>
-          </a>
-        </div>
-        <div class="slot">
-          <a class="cart" href="https://jrchanakarn.github.io/masu/">
-            <div class="label">
-              <img src="img/masu.jpg" alt="" width="720" height="450" loading="lazy" />
-              <h2>Masu</h2>
-            </div>
-            <p>
-              <span data-lang="en">Grid puzzles in your browser: Shikaku, Sudoku, Minesweeper and a Thai money game.</span>
-              <span data-lang="th">เกมปริศนาตารางบนเบราว์เซอร์: Shikaku, Sudoku, Minesweeper และเกมแลกเงิน</span>
-            </p>
-            <div class="chips">
-              <span class="chip"><span data-lang="en">Web game</span><span data-lang="th">เกมบนเว็บ</span></span>
-              <span class="chip"><span data-lang="en">Free</span><span data-lang="th">ฟรี</span></span>
-            </div>
-          </a>
-        </div>
-        <div class="slot">
-          <a class="cart" href="https://jrchanakarn.github.io/mokhwan/" data-lang-href>
-            <div class="label">
-              <img src="img/mokhwan.jpg" alt="" width="720" height="450" loading="lazy" />
-              <h2>Mokhwan</h2>
-            </div>
-            <p>
-              <span data-lang="en">Draw a field on the map and see where the PM2.5 smoke from burning it drifts, hour by hour.</span>
-              <span data-lang="th">วาดแปลงบนแผนที่ แล้วดูว่าควัน PM2.5 จากการเผาลอยไปทางไหน ทีละชั่วโมง</span>
-            </p>
-            <div class="chips">
-              <span class="chip"><span data-lang="en">Web tool</span><span data-lang="th">เครื่องมือบนเว็บ</span></span>
-              <span class="chip"><span data-lang="en">Open source</span><span data-lang="th">โอเพนซอร์ส</span></span>
-            </div>
-          </a>
-        </div>
-      </div>
-      <div class="plank"></div>
-
-      <nav class="pins" aria-label="Find me">
-        <a class="pin" href="https://github.com/JRChanakarn" aria-label="GitHub" title="GitHub"><svg class="icon" aria-hidden="true"><use href="#i-github" /></svg></a>
-        <a class="pin kofi" href="https://ko-fi.com/jrchanakarn">
-          <svg class="icon" aria-hidden="true"><use href="#i-kofi" /></svg>
-          <span data-lang="en">Buy me a coffee</span><span data-lang="th">เลี้ยงกาแฟผมสักแก้ว</span>
-        </a>
-      </nav>
-      <div class="plank"></div>
-    </main>
-
-    <script>
-      // Mokhwan opens in Thai unless the link asks, so its card passes the hub's language along
-      function syncLangLinks() {
-        var lang = document.documentElement.lang === "th" ? "th" : "en";
-        document.querySelectorAll("a[data-lang-href]").forEach(function (a) {
-          var url = new URL(a.href);
-          url.searchParams.set("lang", lang);
-          a.href = url.toString();
-        });
-      }
-      syncLangLinks();
-      document.getElementById("lang").addEventListener("click", function () {
-        var root = document.documentElement;
-        root.lang = root.lang === "th" ? "en" : "th";
-        try {
-          localStorage.setItem("jr.lang", root.lang);
-        } catch (e) {
-          // not remembered; still switched for this visit
-        }
-        syncLangLinks();
-      });
-    </script>
-    <!-- Cloudflare Web Analytics (cookieless) -->
-    <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "3e1b49b8cfef480ab8ecf1d619ee325d"}'></script>
-  </body>
-</html>
+<footer class="ctv cv2" id="contact"><div class="wrap">
+<div class="k"><span class="en">Contact</span><span class="th">ติดต่อ</span></div>
+<p class="c2l"><span class="en">Open to new roles. Email is the best way to reach me.</span><span class="th">พร้อมรับตำแหน่งใหม่ ติดต่อทางอีเมลได้เลย</span></p>
+<div class="c2m"><a href="mailto:jrchanakarn@gmail.com">jrchanakarn@gmail.com</a><button class="cp" type="button" data-copy="jrchanakarn@gmail.com"><span class="en">Copy</span><span class="th">คัดลอก</span></button></div>
+<div class="c2g">
+<div><h4><span class="en">Talk</span><span class="th">คุยกัน</span></h4><a href="mailto:jrchanakarn@gmail.com"><span class="en">Email ↗</span><span class="th">อีเมล ↗</span></a></div>
+<div><h4><span class="en">Elsewhere</span><span class="th">ช่องทางอื่น</span></h4><a href="https://github.com/JRChanakarn" target="_blank" rel="noopener">GitHub ↗</a><a href="https://www.linkedin.com/in/chanakarn-prasansuk-251754306" target="_blank" rel="noopener">LinkedIn ↗</a></div>
+<div><h4><span class="en">Files</span><span class="th">ไฟล์</span></h4><a class=" en" href="assets/files/Resume_Chanakarn_EN_2026.pdf" download>Résumé · PDF ↓</a><a class=" th" href="assets/files/Resume_Chanakarn_TH_2026.pdf" download>เรซูเม่ · PDF ↓</a></div>
+<div><h4><span class="en">This page</span><span class="th">หน้านี้</span></h4><a href="#work"><span class="en">20 live sites</span><span class="th">20 เว็บ</span></a><a href="#verify"><span class="en">Case studies</span><span class="th">งานเด่น</span></a><a href="#" class="totop"><span class="en">Back to top ↑</span><span class="th">กลับขึ้นบน ↑</span></a></div>
+</div>
+<div class="wm" aria-hidden="true"><span>JUNIOR</span><span class="fill">JUNIOR</span></div>
+<div class="foot"><span>© 2026 Chanakarn Prasansuk</span><span><span class="en">Hand-built with GSAP and Lenis</span><span class="th">เขียนเอง · GSAP · Lenis</span></span></div></div></footer></main>
+<script src="assets/vendor/gsap-gsap.min.js"></script><script src="assets/vendor/gsap-ScrollTrigger.min.js"></script><script src="assets/vendor/gsap-Flip.min.js"></script><script src="assets/vendor/lenis.min.js"></script><script>(function(){var h=document.documentElement,b=document.getElementById('lang');h.classList.add('js');
+function set(l){h.lang=l;b.textContent=l==='en'?'ไทย':'EN';try{localStorage.setItem('lang',l)}catch(e){}}
+var s=null;try{s=localStorage.getItem('lang')}catch(e){}set(s||((navigator.language||'').indexOf('th')===0?'th':'en'));
+b.addEventListener('click',function(){set(h.lang==='en'?'th':'en')});})();</script><script>(()=>{
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches,MOB=matchMedia('(max-width:820px)').matches,FINE=matchMedia('(hover:hover) and (pointer:fine)').matches;
+const g=document.createElement('div');g.id='bgglow';const cv=document.createElement('canvas');cv.id='bg3d';cv.setAttribute('aria-hidden','true');g.setAttribute('aria-hidden','true');
+document.body.prepend(cv);document.body.prepend(g);const c=cv.getContext('2d');
+const A=(getComputedStyle(document.documentElement).getPropertyValue('--a1r')||'198,244,50').trim();
+let W,H,D=Math.min(devicePixelRatio||1,MOB?1.25:1.6);
+const fit=()=>{W=innerWidth;H=innerHeight;cv.width=W*D;cv.height=H*D;c.setTransform(D,0,0,D,0,0)};fit();addEventListener('resize',fit);
+const N=MOB?55:140,P=[];for(let i=0;i<N;i++)P.push({x:(Math.random()-.5)*2.4,y:(Math.random()-.5)*1.6,z:Math.random(),w:Math.random()});
+let mx=0,my=0,tx=0,ty=0,sy=0;
+if(FINE)addEventListener('pointermove',e=>{tx=e.clientX/W-.5;ty=e.clientY/H-.5;document.documentElement.style.setProperty('--gx',e.clientX+'px');document.documentElement.style.setProperty('--gy',e.clientY+'px')},{passive:true});
+addEventListener('scroll',()=>{sy=scrollY},{passive:true});
+const proj=(x,y,z)=>{const f=1/(.18+z*1.1);return[W/2+(x-mx*.35*(1-z))*W*.42*f,H/2+(y-my*.25*(1-z))*H*.55*f,f]};
+function floor(t,fade){if(fade<=0)return;const hz=H*.58,vx=W/2-mx*W*.08;c.lineWidth=1;
+ for(let i=0;i<18;i++){const z=((i/18)+t*.035)%1,yy=hz+(H-hz)*Math.pow(z,2.2);c.strokeStyle=`rgba(${A},${(.02+z*.13)*fade})`;c.beginPath();c.moveTo(0,yy);c.lineTo(W,yy);c.stroke()}
+ for(let i=-14;i<=14;i++){const bx=vx+i*W*.09;c.strokeStyle=`rgba(${A},${.07*fade*(1-Math.abs(i)/16)})`;c.beginPath();c.moveTo(vx+i*6,hz);c.lineTo(bx+(bx-vx)*1.6,H);c.stroke()}
+ const gr=c.createLinearGradient(0,hz,0,hz+90);gr.addColorStop(0,'rgba(0,0,0,1)');gr.addColorStop(1,'rgba(0,0,0,0)');c.globalCompositeOperation='destination-out';c.fillStyle=gr;c.fillRect(0,hz-2,W,92);c.globalCompositeOperation='source-over'}
+let last=0;function frame(ms){const t=ms/1000,dt=Math.min(.05,(ms-last)/1000||0);last=ms;
+ mx+=(tx-mx)*.04;my+=(ty-my)*.04;c.clearRect(0,0,W,H);
+ const fade=Math.max(0,1-sy/(H*.9));floor(t,fade);
+ const drift=sy*.00035,S=[];
+ for(const p of P){p.z-=dt*(.018+p.w*.012);if(p.z<0){p.z+=1;p.x=(Math.random()-.5)*2.4;p.y=(Math.random()-.5)*1.6}
+  const z=(p.z-drift%1+1)%1,[x,y,f]=proj(p.x,p.y,z);if(x<-50||x>W+50||y<-50||y>H+50)continue;S.push([x,y,z,f])}
+ if(!MOB){c.lineWidth=1;for(let i=0;i<S.length;i++)for(let j=i+1;j<S.length;j++){const a=S[i],b=S[j],dx=a[0]-b[0],dy=a[1]-b[1],d=dx*dx+dy*dy;if(d<13000){const al=(1-d/13000)*.16*(1-Math.max(a[2],b[2]));c.strokeStyle=`rgba(${A},${al})`;c.beginPath();c.moveTo(a[0],a[1]);c.lineTo(b[0],b[1]);c.stroke()}}}
+ for(const [x,y,z,f] of S){const r=Math.min(2.6,.5+f*.55),al=Math.min(.75,(1-z)*.9);c.fillStyle=z<.35?`rgba(${A},${al})`:`rgba(236,237,238,${al*.55})`;c.beginPath();c.arc(x,y,r,0,6.283);c.fill()}
+ if(!RM)requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+})();</script><script>
+(()=>{
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches, FINE=matchMedia('(hover:hover) and (pointer:fine)').matches;
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const G=window.gsap; if(G){G.registerPlugin(ScrollTrigger,Flip);}
+// smooth scroll
+let lenis=null;
+if(G&&!RM&&window.Lenis){lenis=new Lenis({lerp:.1});lenis.on('scroll',ScrollTrigger.update);G.ticker.add(t=>lenis.raf(t*1000));G.ticker.lagSmoothing(0);
+ $$('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const id=a.getAttribute('href');if(id.length>1&&$(id)){e.preventDefault();lenis.scrollTo(id,{offset:-70})}}));}
+// nav hides on scroll down
+let ly=0;addEventListener('scroll',()=>{const y=scrollY;$('#nav').classList.toggle('hide',y>ly&&y>400);ly=y},{passive:true});
+// cursor
+if(FINE){const c=$('.cur');let x=-50,y=-50,cx=x,cy=y;addEventListener('pointermove',e=>{x=e.clientX;y=e.clientY});
+ (function lp(){cx+=(x-cx)*.2;cy+=(y-cy)*.2;c.style.transform=`translate(${cx}px,${cy}px)`;requestAnimationFrame(lp)})();
+ $$('a,button,.sheet').forEach(el=>{el.addEventListener('pointerenter',()=>c.classList.add('hot'));el.addEventListener('pointerleave',()=>c.classList.remove('hot'))});
+ $('#xr').addEventListener('pointerenter',()=>c.style.opacity=0);$('#xr').addEventListener('pointerleave',()=>c.style.opacity=1);}
+// hero deck layout
+const deck=$$('#deck a');const fan=[{x:-20,y:40,r:-9,z:1},{x:60,y:-50,r:6,z:2},{x:-110,y:-90,r:-3,z:3},{x:120,y:70,r:10,z:4},{x:0,y:-5,r:-1,z:5}];
+const isMob=()=>innerWidth<900;
+function place(){deck.forEach((a,i)=>{const f=fan[i],s=isMob()?.55:1;a.style.zIndex=f.z;if(G)G.set(a,{x:f.x*s,y:f.y*s,rotation:f.r});else a.style.transform=`translate(${f.x*s}px,${f.y*s}px) rotate(${f.r}deg)`})}
+place();addEventListener('resize',place);
+if(G&&!RM){
+ const tl=G.timeline({defaults:{ease:'expo.out'}});
+ tl.from('html[lang=en] .hero h1 .ln>span, html[lang=th] .hero h1 .ln>span',{yPercent:110,duration:1.3,stagger:.09})
+   .from('.hero .k,.hero .sub,.hero .cta',{y:24,opacity:0,duration:1,stagger:.1},'-=1')
+   .from(deck,{y:400,opacity:0,rotation:0,duration:1.5,stagger:.08,ease:'power4.out',onComplete:place},'-=1.2');
+ if(FINE){const hd=$('#deck');addEventListener('pointermove',e=>{const nx=e.clientX/innerWidth-.5,ny=e.clientY/innerHeight-.5;
+  deck.forEach((a,i)=>G.to(a,{x:fan[i].x+nx*(14+i*9),y:fan[i].y+ny*(10+i*7),rotationY:nx*8,rotationX:-ny*6,duration:1.2,ease:'power3.out',overwrite:'auto'}))});
+  deck.forEach((a,i)=>{a.addEventListener('pointerenter',()=>{a.style.zIndex=9;G.to(a,{scale:1.06,rotation:0,duration:.6,ease:'power3.out'})});
+   a.addEventListener('pointerleave',()=>{a.style.zIndex=fan[i].z;G.to(a,{scale:1,rotation:fan[i].r,duration:.6,ease:'power3.out'})})});}
+ G.to('#deck',{yPercent:-18,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
+ // marquee
+ const mq=$('#mq');const mt=G.to(mq,{xPercent:-50,duration:60,ease:'none',repeat:-1});
+ ScrollTrigger.create({trigger:'.mq',start:'top bottom',end:'bottom top',onUpdate:s=>{G.to(mt,{timeScale:1+Math.abs(s.getVelocity())/300*(s.direction),duration:.2,overwrite:true});G.to(mt,{timeScale:1,duration:1.2,delay:.2})}});
+ // reveals
+ $$('.sec h2,.case-h,.wall-top .lead,.cats').forEach(el=>G.from(el,{y:50,opacity:0,duration:1.2,ease:'expo.out',scrollTrigger:{trigger:el,start:'top 88%'}}));
+ ScrollTrigger.batch('.wc',{start:'top 92%',onEnter:b=>G.from(b,{y:60,opacity:0,duration:1,stagger:.07,ease:'expo.out'})});
+ $$('.fix,.facts li,.pl>div,.pw,.wp,.xr,.big').forEach(el=>G.from(el,{y:40,opacity:0,duration:1,ease:'expo.out',scrollTrigger:{trigger:el,start:'top 90%'}}));
+ // big number + bars
+ G.from('.bar .tr i',{width:0,duration:1.6,ease:'power3.out',stagger:.3,scrollTrigger:{trigger:'#big',start:'top 80%'}});
+ const nb=$('#big [data-to]');G.from(nb,{textContent:78,duration:1.8,ease:'power2.out',snap:{textContent:1},scrollTrigger:{trigger:'#big',start:'top 80%'}});
+ // BBAir horizontal
+ const mm=G.matchMedia();
+ mm.add('(min-width:901px)',()=>{const tr=$('#hzt');const dist=()=>tr.scrollWidth-innerWidth;
+  G.to(tr,{x:()=>-dist(),ease:'none',scrollTrigger:{trigger:'#hz',start:'center center',end:()=>'+='+dist(),pin:true,scrub:1,invalidateOnRefresh:true,
+   onUpdate:s=>G.set('#hzp',{scaleX:s.progress})}});});
+ $$('.nums [data-to]').forEach(b=>{const n=+b.dataset.to;if(!n)return;const o={v:0};b.textContent='0';
+  G.to(o,{v:n,duration:2,ease:'power2.out',onUpdate:()=>b.textContent=Math.round(o.v).toLocaleString('en-US'),scrollTrigger:{trigger:'.s3',start:'top 75%'}})});
+}
+// ---- wall filter (Flip)
+const cats=$$('.cats button'),cards=$$('.wc');
+cats.forEach(b=>b.addEventListener('click',()=>{const c=b.dataset.c;cats.forEach(x=>x.setAttribute('aria-pressed',x===b));
+ const st=G?Flip.getState(cards):null;cards.forEach(el=>el.classList.toggle('hide',c!=='all'&&el.dataset.c!==c));
+ if(G&&!RM)Flip.from(st,{duration:.7,ease:'expo.inOut',scale:true,absolute:true,stagger:.02,onEnter:e=>G.fromTo(e,{opacity:0,scale:.9},{opacity:1,scale:1,duration:.6}),onLeave:e=>G.to(e,{opacity:0,scale:.9,duration:.4})});
+ if(G)ScrollTrigger.refresh();}));
+// ---- Verify editor: Gutenberg-style. draft (canvas) vs published (live)
+const L=()=>document.documentElement.lang==='th';
+const TERMS=['ล่าสุด','การเมือง','สังคม','สุขภาพ'];
+const D=[{k:'hl',n:'Highlight Feature Section',ic:'★',c:'#d2582a',title:'ข่าวเด่นวันนี้',de:['Big story with two side stories.','ข่าวเด่นใหญ่ 1 ข่าว กับข่าวรอง 2 ข่าว']},
+ {k:'ver',n:'Verify Section',ic:'✓',c:'#e8542a',title:'Verify ตรวจสอบข่าว',cols:3,term:'ล่าสุด',de:['Latest fact-checks, with category chips.','ข่าวตรวจสอบล่าสุด พร้อมชิปเลือกหมวด']},
+ {k:'live',n:'Live Section',ic:'●',c:'#e53935',title:'Live',de:['Live streams and replays.','ไลฟ์และคลิปย้อนหลัง']},
+ {k:'info',n:'Infographic Section',ic:'▦',c:'#f08a5d',title:'อินโฟกราฟิก',cols:4,auto:true,de:['A carousel of infographics.','สไลด์อินโฟกราฟิก']},
+ {k:'stat',n:'Stat Section',ic:'◔',c:'#3858e9',title:'สถิติข่าวปลอม',de:['Fake-news statistics by category.','สถิติข่าวปลอมแยกตามหมวด']}];
+let draft=D.map(b=>({...b})),pub=D.map(b=>({...b})),sel='ver',preview=false;
+const esc=x=>String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function rb(b){const g=n=>`<div class="r-g" style="grid-template-columns:repeat(${n},1fr)">${'<i></i>'.repeat(n)}</div>`;
+ if(b.k==='hl')return `<div class="r r-hl"><div class="t">${esc(b.title)}</div><i></i><i></i></div>`;
+ if(b.k==='ver')return `<div class="r r-ver"><div class="t">${esc(b.title)}<small>ดูทั้งหมด ›</small></div><div class="chips">${TERMS.map(x=>`<i class="${x===b.term?'on':''}">${x}</i>`).join('')}</div>${g(b.cols)}</div>`;
+ if(b.k==='live')return `<div class="r r-live"><b>LIVE</b><div class="t">${esc(b.title)}</div><i></i><i></i></div>`;
+ if(b.k==='info')return `<div class="r r-info"><div class="t">${esc(b.title)}<small>ดูทั้งหมด ›</small></div>${g(b.cols)}${b.auto?'<span class="ap">● ○ ○  เลื่อนเอง</span>':''}</div>`;
+ return `<div class="r r-stat"><div class="t">${esc(b.title)}</div><div class="bars2">${[40,70,55,90,65,80].map(h=>`<i style="height:${h}%"></i>`).join('')}</div></div>`;}
+const blk=$('#blk'),cv=$('#cv'),pg=$('#pg'),insp=$('#insp'),upd=$('#save'),st=$('#st');
+const same=()=>JSON.stringify(draft)===JSON.stringify(pub);
+function list(){blk.innerHTML=draft.map(b=>`<li data-b="${b.k}" class="${b.k===sel?'sel':''}"><span class="hd" aria-hidden="true">⠿</span><span class="ic" style="background:${b.c}">${b.ic}</span><span class="nm">${b.n}</span><span class="mv"><button type="button" data-d="-1" aria-label="Move ${b.n} up">↑</button><button type="button" data-d="1" aria-label="Move ${b.n} down">↓</button></span></li>`).join('')}
+function canvas(){cv.innerHTML=draft.map(b=>`<div class="b${b.k===sel?' sel':''}" data-b="${b.k}" tabindex="0" aria-label="${b.n}"><div class="bt"><span><i style="color:${b.c};font-style:normal">${b.ic}</i>${b.n}</span><button type="button" data-d="-1" aria-label="Move up">↑</button><button type="button" data-d="1" aria-label="Move down">↓</button></div>${rb(b)}</div>`).join('')}
+function live(){const src=preview?draft:pub;pg.innerHTML=src.map(rb).join('');}
+function inspector(){const b=draft.find(x=>x.k===sel),th=L();let h=`<div class="wp-card"><span class="ic" style="background:${b.c}">${b.ic}</span><div><b>${b.n}</b><small>${b.de[th?1:0]}</small></div></div>`;
+ h+=`<div class="wp-pn"><label for="f-title">${th?'หัวข้อ':'Title'}</label><input type="text" id="f-title" value="${esc(b.title)}"></div>`;
+ if(b.cols)h+=`<div class="wp-pn"><span class="lb">${th?'การ์ดต่อแถว (จอคอม)':'Cards per row (desktop)'}</span><div class="seg" role="group">${[2,3,4].map(n=>`<button type="button" data-cols="${n}" aria-pressed="${n===b.cols}">${n}</button>`).join('')}</div></div>`;
+ if(b.term)h+=`<div class="wp-pn"><span class="lb">${th?'หมวดที่เปิดก่อน':'Category shown first'}</span><div class="chipsel" role="group">${TERMS.map(x=>`<button type="button" data-term="${x}" aria-pressed="${x===b.term}">${x}</button>`).join('')}</div></div>`;
+ if('auto' in b)h+=`<div class="wp-pn"><label class="tgl"><input type="checkbox" id="f-auto"${b.auto?' checked':''}><i></i>${th?'เลื่อนสไลด์เอง':'Autoplay'}</label></div>`;
+ h+=`<div class="wp-src">verify-fe · components/wordpress/blocks/${b.n.replace(/ /g,'')}.tsx</div>`;insp.innerHTML=h;}
+function state(){const d=!same();upd.disabled=!d;if(st.classList.contains('busy'))return;st.className=preview?'pv':'';st.textContent=preview?(L()?'พรีวิว · ฉบับร่าง':'Preview · draft'):(d?(L()?'Live · มีร่างที่ยังไม่อัปเดต':'Live · draft not published'):'Live');}
+function all(){list();canvas();inspector();live();state();}
+function soft(){canvas();live();state();$$('li',blk).forEach(li=>li.querySelector('.nm').textContent=draft.find(b=>b.k===li.dataset.b).n);}
+function pick(k){sel=k;$$('li',blk).forEach(li=>li.classList.toggle('sel',li.dataset.b===k));$$('.b',cv).forEach(x=>x.classList.toggle('sel',x.dataset.b===k));inspector();}
+function reorder(k,d){const i=draft.findIndex(b=>b.k===k),j=i+d;if(j<0||j>=draft.length)return;
+ [draft[i],draft[j]]=[draft[j],draft[i]];list();canvas();live();state();if(G&&!RM){const el=cv.querySelector(`.b[data-b="${k}"]`);G.fromTo(el,{y:d*-30,opacity:.4},{y:0,opacity:1,duration:.45,ease:'power3.out',clearProps:'transform'})}}
+blk.addEventListener('click',e=>{const li=e.target.closest('li');if(!li)return;const mv=e.target.closest('[data-d]');if(mv){const k=li.dataset.b;reorder(k,+mv.dataset.d);pick(k);const nb=blk.querySelector(`li[data-b="${k}"] [data-d="${mv.dataset.d}"]`);nb&&nb.focus();return}pick(li.dataset.b)});
+cv.addEventListener('click',e=>{const b=e.target.closest('.b');if(!b)return;const mv=e.target.closest('[data-d]');if(mv){reorder(b.dataset.b,+mv.dataset.d);pick(b.dataset.b);return}pick(b.dataset.b)});
+cv.addEventListener('keydown',e=>{const b=e.target.closest('.b');if(b&&(e.key==='Enter'||e.key===' ')){e.preventDefault();pick(b.dataset.b);const f=$('#f-title');f&&f.focus()}});
+insp.addEventListener('input',e=>{const b=draft.find(x=>x.k===sel);if(e.target.id==='f-title'){b.title=e.target.value;soft()}if(e.target.id==='f-auto'){b.auto=e.target.checked;soft()}});
+insp.addEventListener('click',e=>{const b=draft.find(x=>x.k===sel),c=e.target.closest('[data-cols]'),tm=e.target.closest('[data-term]');
+ if(c){b.cols=+c.dataset.cols;inspector();soft();insp.querySelector(`[data-cols="${b.cols}"]`).focus()}if(tm){b.term=tm.dataset.term;inspector();soft();insp.querySelector(`[data-term="${b.term}"]`).focus()}});
+$('#wpPrev').addEventListener('click',e=>{preview=!preview;e.currentTarget.setAttribute('aria-pressed',preview);live();state()});
+upd.addEventListener('click',()=>{if(upd.disabled)return;upd.disabled=true;preview=false;$('#wpPrev').setAttribute('aria-pressed',false);st.className='busy';st.textContent=L()?'กำลังส่ง…':'Sending…';
+ const done=()=>{pub=draft.map(b=>({...b}));st.className='';live();state();st.textContent=L()?'Live · อัปเดตแล้ว (จริงใช้ราว 1 นาที)':'Live · updated (about 1 min in real life)'};
+ if(G&&!RM){G.fromTo(['#pk','#pk2'],{left:'0%',opacity:1},{left:'100%',duration:.55,stagger:.35,ease:'power2.in',onComplete:()=>{G.set(['#pk','#pk2'],{opacity:0});done()}})}else done();});
+// drag in list view
+let drag=null;
+blk.addEventListener('pointerdown',e=>{const h=e.target.closest('.hd');if(!h)return;const li=e.target.closest('li');drag={li,y0:e.clientY};li.classList.add('drag');li.setPointerCapture(e.pointerId);e.preventDefault()});
+blk.addEventListener('pointermove',e=>{if(!drag)return;const li=drag.li;li.style.transform=`translateY(${e.clientY-drag.y0}px)`;
+ const items=$$('li',blk).filter(x=>x!==li),lr=li.getBoundingClientRect(),lm=lr.top+lr.height/2;
+ for(const it of items){const r=it.getBoundingClientRect(),mid=r.top+r.height/2,before=li.getBoundingClientRect().top;
+  const up=it.compareDocumentPosition(li)&Node.DOCUMENT_POSITION_FOLLOWING&&lm<mid,down=it.compareDocumentPosition(li)&Node.DOCUMENT_POSITION_PRECEDING&&lm>mid;
+  if(up||down){up?blk.insertBefore(li,it):blk.insertBefore(it,li);drag.y0+=li.getBoundingClientRect().top-before;li.style.transform=`translateY(${e.clientY-drag.y0}px)`;
+   const order=$$('li',blk).map(x=>x.dataset.b);draft.sort((a,b)=>order.indexOf(a.k)-order.indexOf(b.k));canvas();live();state();break}}});
+const end=()=>{if(!drag)return;const li=drag.li;drag=null;li.classList.remove('drag');li.style.transform='';};
+blk.addEventListener('pointerup',end);blk.addEventListener('pointercancel',end);
+all();$('#lang').addEventListener('click',()=>setTimeout(()=>{inspector();state()},0));
+// ---- X-ray lens
+const xr=$('#xr'),bp=$('.xr-bp',xr),ring=$('.xr-ring',xr),v=$('.xr-v',xr);
+function lens(e){const r=v.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;bp.style.setProperty('--mx',x+'px');bp.style.setProperty('--my',y+'px');ring.style.transform=`translate(${x}px,${y}px)`}
+v.addEventListener('pointermove',lens);v.addEventListener('pointerdown',lens);
+v.addEventListener('pointerleave',()=>{bp.style.setProperty('--mx','-300px');bp.style.setProperty('--my','-300px')});
+$('#xrt').addEventListener('click',e=>{e.stopPropagation();const on=!xr.classList.contains('all');xr.classList.toggle('all',on);e.currentTarget.setAttribute('aria-pressed',on)});
+if(!FINE){xr.classList.add('all');$('#xrt').setAttribute('aria-pressed','true')}
+// ---- question path
+const nodes=$$('#qp .n');let running=false;
+function ask(){if(running)return;running=true;nodes.forEach(n=>{n.classList.remove('on');n.style.setProperty('--p',0)});
+ if(!G||RM){nodes.forEach(n=>{n.classList.add('on');n.style.setProperty('--p',1)});running=false;return}
+ const tl=G.timeline({onComplete:()=>running=false});nodes.forEach((n,i)=>{tl.call(()=>n.classList.add('on'));tl.to(n,{'--p':1,duration:.45,ease:'power1.inOut'})});}
+$('#askb').addEventListener('click',ask);
+if(G)ScrollTrigger.create({trigger:'#qp',start:'top 75%',once:true,onEnter:ask});else ask();
+// ---- report flip
+const stack=$('#stack');
+function flip(){const sh=$$('.sheet',stack);const top=sh[sh.length-1];
+ if(!G||RM){stack.prepend(top);restack();return}
+ G.to(top,{rotationY:-110,x:-40,opacity:0,duration:.6,ease:'power2.in',onComplete:()=>{stack.prepend(top);G.set(top,{rotationY:0,x:0,opacity:1});restack()}});}
+function restack(){$$('.sheet',stack).forEach((s,i,a)=>{const d=a.length-1-i;const tf=`translate(${d*12}px,${d*10}px) rotate(${d*1.2}deg)`;if(G&&!RM)G.to(s,{x:d*12,y:d*10,rotation:d*1.2,duration:.5,ease:'power3.out'});else s.style.transform=tf})}
+stack.addEventListener('click',flip);$('#flip').addEventListener('click',flip);
+// keep nav height for anchor offsets / refresh after language switch
+$('#lang').addEventListener('click',()=>{if(G)setTimeout(()=>ScrollTrigger.refresh(),50)});
+addEventListener('load',()=>{if(G)ScrollTrigger.refresh()});
+})();</script><script>
+(()=>{const h=document.documentElement,RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+document.querySelectorAll('.totop,.nav .me').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();window.lenis?lenis.scrollTo(0):scrollTo({top:0,behavior:'smooth'})}));
+document.querySelectorAll('.cp').forEach(b=>b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(b.dataset.copy)}catch(e){}
+ b.classList.add('ok');const l=b.querySelector('.cpl')||b,o=l.innerHTML;l.innerHTML=h.lang==='th'?'คัดลอกแล้ว':'Copied';setTimeout(()=>{b.classList.remove('ok');l.innerHTML=o},1600)}));
+const wf=document.querySelector('.wm .fill');
+if(wf&&!RM&&window.gsap&&window.ScrollTrigger){gsap.to(wf,{clipPath:'inset(0 0% 0 0)',ease:'none',scrollTrigger:{trigger:'.wm',start:'top 95%',end:'bottom 70%',scrub:true}})}
+})();</script></body></html>
