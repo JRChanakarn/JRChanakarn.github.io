@@ -1,0 +1,410 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0A0B0D">
+<meta name="robots" content="noindex,nofollow,noarchive"><meta name="googlebot" content="noindex,nofollow">
+<title>How this site is built · Junior</title>
+<meta name="description" content="How jrchanakarn.github.io is built: repo layout, deploy, the EN/TH switch, CSS, motion, Mokhwan, and every library with its version.">
+<link rel="icon" href="../assets/brand/favicon.svg" type="image/svg+xml"><link rel="icon" href="../assets/brand/favicon-32.png" sizes="32x32"><link rel="apple-touch-icon" href="../assets/brand/apple-touch-icon.png">
+<meta property="og:type" content="article"><meta property="og:title" content="How this site is built · Junior"><meta property="og:description" content="Repo layout, deploy, techniques and libraries, written from the code."><meta property="og:image" content="https://jrchanakarn.github.io/assets/brand/og.png"><meta property="og:url" content="https://jrchanakarn.github.io/docs/">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500&family=Bai+Jamjuree:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* same tokens as the homepage (index.html, final palette) */
+:root{--bg:#0A0B0D;--card:#121419;--fg:#ECEDEE;--mut:#8E939C;--line:rgba(236,237,238,.12);--a1:#C6F432;--a1r:198,244,50;--serif:"Space Grotesk","Bai Jamjuree",sans-serif;--sans:"IBM Plex Sans","Bai Jamjuree",system-ui,sans-serif;--thh:"Bai Jamjuree",sans-serif;--thb:"Bai Jamjuree",sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace;--ease:cubic-bezier(.2,.7,.2,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-font-smoothing:antialiased;overflow-x:clip;scroll-behavior:smooth;scroll-padding-top:90px}
+html[lang=en] .th,html[lang=th] .en{display:none!important}
+body{background:var(--bg);color:var(--fg);font:400 17px/1.65 var(--sans);overflow-x:clip}
+html[lang=th] body{font-family:var(--thb);line-height:1.8}
+body:before{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none;background:radial-gradient(700px circle at 75% 10%,rgba(var(--a1r),.08),transparent 60%),radial-gradient(900px circle at 10% 100%,rgba(80,120,255,.07),transparent 60%)}
+a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;cursor:pointer}
+::selection{background:var(--a1);color:var(--bg)}
+:focus-visible{outline:2px solid var(--a1);outline-offset:3px}
+.wrap{width:min(1120px,100% - 64px);margin:0 auto}
+.k{font:500 11px var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--a1);display:flex;align-items:center;gap:14px}
+.k:before{content:"";width:36px;height:1px;background:currentColor}
+html[lang=th] .k{font:500 13px var(--thb);letter-spacing:.04em}
+h1,h2,h3{font-family:var(--serif);font-weight:600}
+html[lang=th] h1,html[lang=th] h2,html[lang=th] h3{font-family:var(--thh);font-weight:600}
+em{font-style:normal;color:var(--a1)}
+.mut{color:var(--mut)}
+/* nav (same as homepage) */
+.nav{position:fixed;top:16px;left:50%;transform:translateX(-50%);z-index:50;width:min(1320px,100% - 32px);display:flex;align-items:center;justify-content:space-between;gap:14px;padding:10px 12px 10px 24px;border:1px solid var(--line);border-radius:99px;background:color-mix(in srgb,var(--bg) 80%,transparent);-webkit-backdrop-filter:blur(16px) saturate(1.2);backdrop-filter:blur(16px) saturate(1.2)}
+.me{font:600 24px var(--serif);line-height:1}.me small{font:500 10px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin-left:10px}
+.nl{display:flex;gap:26px}.nl a{font:500 13px var(--sans);opacity:.7;transition:opacity .3s}.nl a:hover{opacity:1}
+.nr{display:flex;align-items:center;gap:10px}
+.lang{border:1px solid var(--line);background:none;border-radius:99px;padding:7px 14px;font:500 12px var(--mono)}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:9px 16px;border-radius:99px;background:var(--a1);color:#0A0B0D;font:500 13px var(--sans);transition:transform .4s var(--ease)}
+.btn:hover{transform:translateY(-2px)}
+/* hero */
+.hero{padding:170px 0 40px}
+.hero h1{font-size:clamp(44px,6vw,92px);line-height:1;letter-spacing:-.03em;margin-top:26px;max-width:14ch}
+html[lang=th] .hero h1{font-size:clamp(36px,4.6vw,66px);line-height:1.25;letter-spacing:0}
+.hero .sub{color:var(--mut);max-width:62ch;margin-top:26px;font-size:clamp(17px,1.4vw,20px)}
+.glance{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:18px;overflow:hidden;margin-top:56px}
+.glance div{background:var(--card);padding:22px 22px 20px}
+.glance b{display:block;font:600 clamp(28px,3vw,40px)/1 var(--serif);color:var(--a1)}
+.glance span{display:block;margin-top:10px;font-size:14px;color:var(--mut)}
+/* table of contents */
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin-top:34px}
+.toc a{border:1px solid var(--line);border-radius:99px;padding:8px 14px;font:500 13px var(--sans);color:var(--fg);opacity:.85;transition:border-color .2s,opacity .2s}
+.toc a:hover{border-color:var(--a1);opacity:1}
+/* sections */
+.sec{padding:90px 0 0}
+.sec h2{font-size:clamp(32px,3.6vw,54px);line-height:1.05;letter-spacing:-.02em;margin-top:20px;max-width:22ch}
+html[lang=th] .sec h2{font-size:clamp(28px,3vw,44px);line-height:1.3;letter-spacing:0}
+.sec .lead{color:var(--mut);max-width:64ch;margin-top:18px;font-size:18px}
+.sec h3{font-size:22px;letter-spacing:-.01em;margin:44px 0 12px}
+html[lang=th] .sec h3{font-size:21px}
+.sec p{max-width:70ch;margin-top:12px}
+.sec ul{margin:14px 0 0 0;list-style:none;max-width:74ch}
+.sec li{position:relative;padding:6px 0 6px 22px}
+.sec li:before{content:"";position:absolute;left:2px;top:1.05em;width:8px;height:1px;background:var(--a1)}
+b,strong{font-weight:500;color:var(--fg)}
+code{font:400 .86em var(--mono);background:rgba(236,237,238,.07);border:1px solid var(--line);border-radius:6px;padding:1px 6px;word-break:break-word}
+pre{margin-top:18px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px;overflow-x:auto;font:400 13.5px/1.7 var(--mono);color:#cfd3d8}
+pre code{background:none;border:0;padding:0;font:inherit;word-break:normal}
+pre .c{color:var(--mut)}pre .a{color:var(--a1)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:26px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px}
+.card h3{margin:0 0 10px;font-size:19px}
+.card p{margin-top:8px;font-size:15.5px;color:#cfd3d8}
+.card ul{margin-top:8px}.card li{font-size:15.5px;padding:4px 0 4px 20px}
+.tag{display:inline-block;font:500 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--a1);border:1px solid rgba(var(--a1r),.35);border-radius:99px;padding:3px 10px;margin-bottom:12px}
+html[lang=th] .tag{font:500 12px var(--thb);letter-spacing:0;text-transform:none}
+/* tables */
+.tw{margin-top:24px;border:1px solid var(--line);border-radius:16px;overflow-x:auto;background:var(--card)}
+table{width:100%;border-collapse:collapse;font-size:15px;min-width:620px}
+th,td{text-align:left;vertical-align:top;padding:13px 18px;border-bottom:1px solid var(--line)}
+th{font:500 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--a1);background:rgba(236,237,238,.03)}
+html[lang=th] th{font:500 13px var(--thb);letter-spacing:0;text-transform:none}
+tr:last-child td{border-bottom:0}
+td:first-child{font-weight:500;white-space:nowrap}
+td.v{font-family:var(--mono);font-size:13.5px;white-space:nowrap;color:var(--a1)}
+/* not found list */
+.nf li:before{content:"×";background:none;width:auto;height:auto;top:.45em;left:0;color:var(--mut);font:500 14px var(--mono)}
+.note{margin-top:22px;border-left:2px solid var(--a1);padding:6px 0 6px 18px;color:#cfd3d8;max-width:72ch;font-size:15.5px}
+/* footer (same as homepage) */
+.ctv{border-top:1px solid var(--line);margin-top:120px;padding:90px 0 50px}
+.c2g{display:grid;grid-template-columns:repeat(4,1fr);gap:28px}
+.c2g h4{font:500 11px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--a1);margin-bottom:12px}
+html[lang=th] .c2g h4{font:500 13px var(--thb);letter-spacing:0}
+.c2g a{display:block;padding:7px 0;color:var(--fg);opacity:.85}
+.c2g a:hover{opacity:1;color:var(--a1)}
+.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;color:var(--mut);font:400 12px var(--mono);margin-top:48px;padding-top:22px;border-top:1px solid var(--line)}
+@media (max-width:900px){
+ .wrap{width:calc(100% - 36px)}
+ .nl,.me small,.nav .btn{display:none}
+ .nav{padding:8px 8px 8px 18px;top:10px}
+ .lang{min-height:40px;padding:8px 16px}
+ .me{padding:8px 0}
+ .hero{padding-top:120px}
+ .glance{grid-template-columns:1fr 1fr}
+ .grid2{grid-template-columns:1fr}
+ .c2g{grid-template-columns:1fr 1fr}.c2g a{padding:10px 0}
+ .toc a{padding:10px 14px}
+ .k{font-size:11px}
+}
+@media (max-width:600px){table{min-width:0}thead{display:none}tbody,tr{display:block}tr{display:grid;grid-template-columns:1fr auto;gap:6px 14px;padding:14px 18px;border-bottom:1px solid var(--line)}tr:last-child{border-bottom:0}td{padding:0;border:0}td:nth-child(1){font-weight:500}td:nth-child(3){grid-column:1/-1;color:var(--mut)}}
+@media (max-width:520px){.sec{padding-top:70px}pre{font-size:12.5px;padding:16px}.card{padding:20px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}}
+</style></head>
+<body>
+<nav class="nav" id="nav" aria-label="Main"><a class="me" href="../">Junior<small>Chanakarn Prasansuk</small></a>
+<div class="nl"><a href="../#work"><span class="en">Work</span><span class="th">ผลงาน</span></a><a href="../#verify"><span class="en">Case studies</span><span class="th">งานเด่น</span></a><a href="./" aria-current="page"><span class="en">How it’s built</span><span class="th">เบื้องหลัง</span></a><a href="../#contact"><span class="en">Contact</span><span class="th">ติดต่อ</span></a></div>
+<div class="nr"><button class="lang" id="lang" type="button" aria-label="Switch language">ไทย</button><a class="btn" href="mailto:jrchanakarn@gmail.com"><span class="en">Email me</span><span class="th">ส่งอีเมล</span></a></div></nav>
+<main>
+<header class="hero" id="top"><div class="wrap">
+<div class="k"><span class="en">Docs · how this site is built</span><span class="th">เอกสาร · เว็บนี้สร้างยังไง</span></div>
+<h1><span class="en">How this site is <em>built.</em></span><span class="th">เว็บนี้ <em>สร้างยังไง</em></span></h1>
+<p class="sub"><span class="en">One hand-written HTML file, four small libraries, and GitHub Pages. No framework and no build step. Everything below is read from the code in the repo; where something is not there, this page says so.</span><span class="th">ไฟล์ HTML ไฟล์เดียวที่เขียนเอง ไลบรารีเล็กๆ 4 ตัว และ GitHub Pages ไม่มีเฟรมเวิร์ก ไม่มีขั้นตอน build ทุกอย่างในหน้านี้อ่านมาจากโค้ดใน repo จริง อะไรที่ไม่มีในโค้ดจะเขียนไว้ว่าไม่พบ</span></p>
+<div class="glance">
+<div><b>1</b><span class="en">HTML file for the whole homepage</span><span class="th">ไฟล์ HTML สำหรับหน้าแรกทั้งหน้า</span></div>
+<div><b>0</b><span class="en">build steps and package.json files</span><span class="th">ขั้นตอน build และไฟล์ package.json</span></div>
+<div><b>4</b><span class="en">vendor scripts, self-hosted</span><span class="th">ไลบรารีที่เก็บไว้ในเว็บเอง</span></div>
+<div><b>2</b><span class="en">languages on every page, EN and TH</span><span class="th">ภาษาในทุกหน้า อังกฤษและไทย</span></div>
+</div>
+<nav class="toc" aria-label="On this page">
+<a href="#repo"><span class="en">Repo layout</span><span class="th">โครงสร้าง repo</span></a>
+<a href="#deploy"><span class="en">Build and deploy</span><span class="th">build และ deploy</span></a>
+<a href="#lang"><span class="en">EN/TH switch</span><span class="th">ระบบสลับภาษา</span></a>
+<a href="#css"><span class="en">Layout and CSS</span><span class="th">layout และ CSS</span></a>
+<a href="#motion"><span class="en">Motion</span><span class="th">แอนิเมชัน</span></a>
+<a href="#perf"><span class="en">Performance</span><span class="th">ความเร็ว</span></a>
+<a href="#seo"><span class="en">SEO</span><span class="th">SEO</span></a>
+<a href="#a11y"><span class="en">Accessibility</span><span class="th">การเข้าถึง</span></a>
+<a href="#libs"><span class="en">Libraries</span><span class="th">ไลบรารี</span></a>
+<a href="#mokhwan">Mokhwan</a>
+<a href="#notfound"><span class="en">Not in the code</span><span class="th">สิ่งที่ไม่พบ</span></a>
+</nav>
+</div></header>
+
+<section class="sec" id="repo"><div class="wrap">
+<div class="k"><span class="en">01 · Repo layout</span><span class="th">01 · โครงสร้าง repo</span></div>
+<h2><span class="en">A folder of static files.</span><span class="th">โฟลเดอร์ของไฟล์ธรรมดา</span></h2>
+<p class="lead"><span class="en">The repo <code>JRChanakarn/JRChanakarn.github.io</code> holds the files exactly as the browser gets them.</span><span class="th">repo <code>JRChanakarn/JRChanakarn.github.io</code> เก็บไฟล์ไว้ตรงตามที่เบราว์เซอร์ได้รับ ไม่มีการแปลงก่อนขึ้นเว็บ</span></p>
+<pre class="en"><code>/
+├─ index.html        <span class="c"># the whole homepage: HTML, CSS and JS in one file (about 128 KB)</span>
+├─ .nojekyll         <span class="c"># tells GitHub Pages to skip Jekyll and serve files as they are</span>
+├─ docs/index.html   <span class="c"># this page</span>
+├─ assets/
+│  ├─ brand/         <span class="c"># favicon, apple-touch-icon, og.png (share image, 1200×630)</span>
+│  ├─ files/         <span class="c"># résumé PDFs, EN and TH</span>
+│  ├─ real/          <span class="c"># screenshots of the live sites; m/ holds smaller copies for phones</span>
+│  ├─ works/         <span class="c"># thumbnails for the wall of 20 sites</span>
+│  └─ vendor/        <span class="c"># GSAP, ScrollTrigger, Flip, Lenis (.min.js)</span>
+└─ masu/             <span class="c"># built output of Masu, a separate app (see Libraries)</span></code></pre>
+<pre class="th"><code>/
+├─ index.html        <span class="c"># หน้าแรกทั้งหน้า: HTML, CSS และ JS อยู่ในไฟล์เดียว (ราว 128 KB)</span>
+├─ .nojekyll         <span class="c"># บอก GitHub Pages ว่าไม่ต้องผ่าน Jekyll ให้เสิร์ฟไฟล์ตามที่เป็น</span>
+├─ docs/index.html   <span class="c"># หน้านี้</span>
+├─ assets/
+│  ├─ brand/         <span class="c"># favicon, apple-touch-icon, og.png (ภาพตอนแชร์ลิงก์ 1200×630)</span>
+│  ├─ files/         <span class="c"># เรซูเม่ PDF ภาษาอังกฤษและไทย</span>
+│  ├─ real/          <span class="c"># ภาพหน้าจอเว็บจริง โฟลเดอร์ m/ เป็นภาพเล็กสำหรับมือถือ</span>
+│  ├─ works/         <span class="c"># ภาพย่อของกำแพง 20 เว็บ</span>
+│  └─ vendor/        <span class="c"># GSAP, ScrollTrigger, Flip, Lenis (.min.js)</span>
+└─ masu/             <span class="c"># ไฟล์ที่ build แล้วของ Masu แอปอีกตัว (ดูหัวข้อไลบรารี)</span></code></pre>
+<h3><span class="en">Inside index.html</span><span class="th">ข้างใน index.html</span></h3>
+<ul class="en">
+<li><b>One main <code>&lt;style&gt;</code></b> (about 46 KB) plus a small <code>#mfix</code> block of mobile fixes.</li>
+<li><b>Content</b>: nav, hero with a fanned deck of site screenshots, the wall of 20 sites, five case studies (<code>#verify</code>, <code>#verify-ai</code>, <code>#mytcas</code>, <code>#policywatch</code>, <code>#bbair</code>) and the contact footer.</li>
+<li><b>Four inline scripts</b> at the end: the language switch, the background canvas, the main interactions, and the footer helpers (back to top, copy email).</li>
+</ul>
+<ul class="th">
+<li><b><code>&lt;style&gt;</code> หลักหนึ่งก้อน</b> (ราว 46 KB) กับก้อนเล็ก <code>#mfix</code> ที่แก้เรื่องมือถือ</li>
+<li><b>เนื้อหา</b>: เมนู, hero ที่มีภาพหน้าจอเว็บวางเป็นสำรับไพ่, กำแพง 20 เว็บ, งานเด่น 5 เรื่อง (<code>#verify</code>, <code>#verify-ai</code>, <code>#mytcas</code>, <code>#policywatch</code>, <code>#bbair</code>) และส่วนติดต่อท้ายหน้า</li>
+<li><b>สคริปต์ inline 4 ก้อน</b> ท้ายไฟล์: สลับภาษา, พื้นหลัง canvas, การโต้ตอบหลัก และตัวช่วยท้ายหน้า (กลับขึ้นบน, คัดลอกอีเมล)</li>
+</ul>
+</div></section>
+
+<section class="sec" id="deploy"><div class="wrap">
+<div class="k"><span class="en">02 · Build and deploy</span><span class="th">02 · build และ deploy</span></div>
+<h2><span class="en">Merge to main, and it is live.</span><span class="th">merge เข้า main แล้วขึ้นเว็บเลย</span></h2>
+<div class="grid2">
+<div class="card"><span class="tag">Build</span>
+<p class="en">There is no build. No <code>package.json</code>, no bundler, no minify step for <code>index.html</code>. The four libraries in <code>assets/vendor/</code> are already-minified files copied in.</p>
+<p class="th">ไม่มีการ build ไม่มี <code>package.json</code> ไม่มี bundler และไม่มีขั้นตอนย่อไฟล์ <code>index.html</code> ไลบรารี 4 ตัวใน <code>assets/vendor/</code> เป็นไฟล์ที่ย่อมาแล้วและคัดลอกมาวางไว้</p></div>
+<div class="card"><span class="tag">Deploy</span>
+<p class="en">GitHub Pages, set to <b>deploy from a branch</b>: <code>main</code>, folder <code>/</code>. HTTPS is enforced; there is no custom domain. Recent changes have landed through pull requests into <code>main</code>.</p>
+<p class="th">ใช้ GitHub Pages แบบ <b>deploy จาก branch</b>: <code>main</code> โฟลเดอร์ <code>/</code> บังคับ HTTPS และไม่มีโดเมนของตัวเอง การแก้ไขช่วงหลังเข้ามาทาง pull request เข้า <code>main</code></p></div>
+</div>
+<p class="note en">The paths <code>/mokhwan/</code>, <code>/deskbit/</code> and <code>/portbit/</code> are not in this repo. Each is its own public repo with its own Pages site, served under the same domain.</p>
+<p class="note th">path <code>/mokhwan/</code>, <code>/deskbit/</code> และ <code>/portbit/</code> ไม่ได้อยู่ใน repo นี้ แต่ละตัวเป็น repo สาธารณะแยกที่มี Pages ของตัวเอง และเสิร์ฟใต้โดเมนเดียวกัน</p>
+</div></section>
+
+<section class="sec" id="lang"><div class="wrap">
+<div class="k"><span class="en">03 · EN/TH switch</span><span class="th">03 · ระบบสลับภาษา</span></div>
+<h2><span class="en">Both languages are in the page.</span><span class="th">ทั้งสองภาษาอยู่ในหน้าเดียวกัน</span></h2>
+<p class="lead"><span class="en">Every piece of text is written twice, once in a <code>.en</code> span and once in a <code>.th</code> span. One CSS rule hides the language that is not active.</span><span class="th">ข้อความทุกชิ้นเขียนไว้สองครั้ง ใน span <code>.en</code> และ <code>.th</code> แล้วใช้ CSS กฎเดียวซ่อนภาษาที่ไม่ได้เลือก</span></p>
+<pre><code><span class="c">/* CSS */</span>
+html[lang=en] .th, html[lang=th] .en { display:none !important }
+
+<span class="c">&lt;!-- HTML --&gt;</span>
+&lt;span class="en"&gt;Case studies&lt;/span&gt;&lt;span class="th"&gt;งานเด่น&lt;/span&gt;
+
+<span class="c">// JS: runs before the other scripts</span>
+function set(l){ h.lang = l; b.textContent = l==='en' ? 'ไทย' : 'EN';
+  try{ localStorage.setItem('lang', l) }catch(e){} }
+set(localStorage.getItem('lang') ||
+    ((navigator.language||'').indexOf('th')===0 ? 'th' : 'en'));</code></pre>
+<ul class="en">
+<li><b>First visit</b>: Thai if the browser language starts with <code>th</code>, otherwise English. After that, the saved choice in <code>localStorage</code> wins. This page uses the same key, so the language carries over.</li>
+<li><b>Thai gets its own type</b>: Bai Jamjuree, a taller line height (1.75 on the homepage), smaller headline sizes and no italics.</li>
+<li><b>Layout refresh</b>: Thai and English lines have different lengths, so after a switch the page calls <code>ScrollTrigger.refresh()</code>, and the Verify editor demo redraws its labels.</li>
+<li><b>Per-language files</b>: the résumé button exists twice, one for each PDF, and the switch shows the matching one.</li>
+</ul>
+<ul class="th">
+<li><b>เข้าเว็บครั้งแรก</b>: ถ้าภาษาของเบราว์เซอร์ขึ้นต้นด้วย <code>th</code> จะเป็นไทย นอกนั้นเป็นอังกฤษ หลังจากนั้นใช้ค่าที่เคยเลือกไว้ใน <code>localStorage</code> หน้านี้ใช้คีย์เดียวกัน ภาษาจึงติดตามมาด้วย</li>
+<li><b>ภาษาไทยมีตัวอักษรของตัวเอง</b>: Bai Jamjuree, ระยะบรรทัดสูงกว่า (หน้าแรกใช้ 1.75), หัวข้อเล็กลง และไม่ใช้ตัวเอียง</li>
+<li><b>จัดหน้าใหม่หลังสลับ</b>: ความยาวบรรทัดไทยกับอังกฤษไม่เท่ากัน หลังสลับภาษาหน้าเว็บจึงเรียก <code>ScrollTrigger.refresh()</code> และเดโม editor ของ Verify วาดป้ายกำกับใหม่</li>
+<li><b>ไฟล์แยกตามภาษา</b>: ปุ่มเรซูเม่มีสองปุ่ม ปุ่มละไฟล์ แล้วแสดงปุ่มที่ตรงกับภาษา</li>
+</ul>
+</div></section>
+
+<section class="sec" id="css"><div class="wrap">
+<div class="k"><span class="en">04 · Layout and CSS</span><span class="th">04 · layout และ CSS</span></div>
+<h2><span class="en">Plain CSS, tuned by hand.</span><span class="th">CSS ธรรมดา ปรับเองทีละจุด</span></h2>
+<div class="grid2">
+<div class="card"><h3><span class="en">Tokens</span><span class="th">ตัวแปรกลาง</span></h3>
+<p class="en">Colours and fonts are CSS custom properties on <code>:root</code>: near-black <code>#0A0B0D</code>, light text <code>#ECEDEE</code>, lime accent <code>#C6F432</code>. Headings use Space Grotesk, body text IBM Plex Sans, Thai Bai Jamjuree, labels JetBrains Mono.</p>
+<p class="th">สีและฟอนต์เป็น CSS custom properties บน <code>:root</code>: พื้นเกือบดำ <code>#0A0B0D</code>, ตัวอักษรสีอ่อน <code>#ECEDEE</code>, สีเน้นเขียวมะนาว <code>#C6F432</code> หัวข้อใช้ Space Grotesk, เนื้อความ IBM Plex Sans, ภาษาไทย Bai Jamjuree, ป้ายเล็ก JetBrains Mono</p></div>
+<div class="card"><h3><span class="en">Grid and fluid type</span><span class="th">Grid และขนาดตัวอักษรที่ยืดได้</span></h3>
+<p class="en">Sections are laid out with CSS Grid, and headline sizes use <code>clamp()</code> so they scale between phone and desktop. Content width is <code>min(1320px, 100% - 64px)</code>.</p>
+<p class="th">แต่ละส่วนจัดด้วย CSS Grid และขนาดหัวข้อใช้ <code>clamp()</code> ให้ยืดหดระหว่างมือถือกับจอคอม ความกว้างเนื้อหาคือ <code>min(1320px, 100% - 64px)</code></p></div>
+<div class="card"><h3><span class="en">Breakpoints</span><span class="th">จุดเปลี่ยน layout</span></h3>
+<p class="en">1100, 900, 600 and 520 px, plus <code>(hover:hover) and (pointer:fine)</code> for mouse-only effects. On phones the nav shrinks to the name and language button, and the language and copy buttons are at least 40 px tall.</p>
+<p class="th">1100, 900, 600 และ 520 px กับ <code>(hover:hover) and (pointer:fine)</code> สำหรับเอฟเฟกต์ที่ใช้เมาส์ บนมือถือเมนูเหลือแค่ชื่อกับปุ่มภาษา และปุ่มภาษากับปุ่มคัดลอกสูงอย่างน้อย 40 px</p></div>
+<div class="card"><h3><span class="en">Glass nav</span><span class="th">เมนูแบบกระจก</span></h3>
+<p class="en">The pill nav uses <code>color-mix()</code> for a see-through background and <code>backdrop-filter: blur()</code>. It slides away when you scroll down past 400 px and comes back when you scroll up.</p>
+<p class="th">เมนูทรงแคปซูลใช้ <code>color-mix()</code> ทำพื้นโปร่ง กับ <code>backdrop-filter: blur()</code> และจะเลื่อนหายเมื่อเลื่อนลงเกิน 400 px แล้วกลับมาเมื่อเลื่อนขึ้น</p></div>
+</div>
+<p class="note en">The stylesheet still carries switches from earlier design rounds: <code>data-h</code>, <code>data-c</code> and <code>data-s</code> on <code>&lt;html&gt;</code> pick a hero, contact and sticky-bar variant (the page sets <code>h1</code>, <code>c2</code>, <code>s0</code>), and an older light palette is overridden by the final dark one.</p>
+<p class="note th">ใน CSS ยังมีสวิตช์จากดีไซน์รอบก่อนๆ อยู่: <code>data-h</code>, <code>data-c</code> และ <code>data-s</code> บน <code>&lt;html&gt;</code> ใช้เลือกแบบของ hero, ส่วนติดต่อ และแถบปุ่มลอย (หน้าเว็บตั้งไว้ที่ <code>h1</code>, <code>c2</code>, <code>s0</code>) และมีชุดสีโทนสว่างเดิมที่ถูกชุดสีเข้มชุดสุดท้ายทับอยู่</p>
+</div></section>
+
+<section class="sec" id="motion"><div class="wrap">
+<div class="k"><span class="en">05 · Motion and interaction</span><span class="th">05 · แอนิเมชันและการโต้ตอบ</span></div>
+<h2><span class="en">GSAP for motion, Lenis for scroll.</span><span class="th">GSAP ทำการเคลื่อนไหว Lenis ทำการเลื่อนหน้า</span></h2>
+<div class="grid2">
+<div class="card"><h3><span class="en">Smooth scroll</span><span class="th">เลื่อนหน้าแบบนุ่ม</span></h3>
+<ul class="en"><li>Lenis with <code>lerp: .1</code>, driven by the GSAP ticker so scroll and animation share one clock.</li><li>In-page links scroll with Lenis and a 70 px offset for the nav.</li></ul>
+<ul class="th"><li>Lenis ตั้ง <code>lerp: .1</code> ขับด้วย ticker ของ GSAP ให้การเลื่อนกับแอนิเมชันใช้นาฬิกาเดียวกัน</li><li>ลิงก์ในหน้าเลื่อนด้วย Lenis และเว้นที่ 70 px ให้เมนู</li></ul></div>
+<div class="card"><h3><span class="en">Scroll animation</span><span class="th">แอนิเมชันตามการเลื่อน</span></h3>
+<ul class="en"><li>Hero lines slide up in a GSAP timeline; the screenshot deck drops in, then follows the mouse.</li><li>ScrollTrigger reveals headings and cards, runs the counters, and pins the BBAir story into a sideways scroll on screens 901 px and wider (<code>gsap.matchMedia</code>).</li><li>The “20 sites” marquee speeds up with scroll velocity.</li></ul>
+<ul class="th"><li>บรรทัดใน hero เลื่อนขึ้นด้วย timeline ของ GSAP สำรับภาพหน้าจอตกลงมาแล้วขยับตามเมาส์</li><li>ScrollTrigger ใช้เผยหัวข้อและการ์ด, นับตัวเลข และตรึงเรื่อง BBAir ให้เลื่อนด้านข้างบนจอกว้าง 901 px ขึ้นไป (<code>gsap.matchMedia</code>)</li><li>แถบ “20 เว็บ” ที่วิ่งอยู่จะเร็วขึ้นตามความเร็วการเลื่อน</li></ul></div>
+<div class="card"><h3><span class="en">Background</span><span class="th">พื้นหลัง</span></h3>
+<p class="en">A 2D <code>&lt;canvas&gt;</code> draws a fake-3D field of points and a grid floor, with perspective worked out by hand (no WebGL and no three.js on the homepage). 140 points on desktop, 55 on screens up to 820 px; the connecting lines are desktop only. The floor fades as you scroll.</p>
+<p class="th"><code>&lt;canvas&gt;</code> แบบ 2D วาดจุดลอยกับพื้นตารางให้ดูเป็น 3 มิติ โดยคำนวณมุมมองเอง (หน้าแรกไม่ใช้ WebGL และไม่ใช้ three.js) จอคอม 140 จุด จอไม่เกิน 820 px 55 จุด เส้นเชื่อมจุดมีเฉพาะจอคอม พื้นตารางจางลงเมื่อเลื่อนหน้า</p></div>
+<div class="card"><h3><span class="en">Live demos in the case studies</span><span class="th">เดโมที่เล่นได้ในงานเด่น</span></h3>
+<ul class="en"><li><b>Verify editor</b>: a small Gutenberg-style editor. Pick, reorder or drag blocks and edit settings; the draft and the “live” page are two arrays in memory. Nothing is sent anywhere.</li><li><b>X-ray lens</b>: CSS variables <code>--mx</code>/<code>--my</code> follow the pointer to reveal the layer underneath; touch screens show it all.</li><li><b>Wall filter</b>: GSAP Flip animates cards as a category hides or shows them.</li><li><b>Question path</b> and <b>report stack</b>: small timelines that step and flip on click.</li></ul>
+<ul class="th"><li><b>editor ของ Verify</b>: editor แบบ Gutenberg ย่อส่วน เลือก สลับลำดับ หรือลากบล็อก และแก้ค่าได้ ฉบับร่างกับหน้า “live” เป็นอาร์เรย์สองชุดในหน่วยความจำ ไม่มีการส่งข้อมูลไปไหน</li><li><b>เลนส์ X-ray</b>: ตัวแปร CSS <code>--mx</code>/<code>--my</code> ตามตำแหน่งเมาส์เพื่อเผยชั้นข้างใต้ บนจอสัมผัสแสดงทั้งหมด</li><li><b>ตัวกรองกำแพง</b>: GSAP Flip ทำให้การ์ดเคลื่อนตอนซ่อนหรือแสดงตามหมวด</li><li><b>เส้นทางคำถาม</b> และ <b>กองรายงาน</b>: timeline สั้นๆ ที่เดินทีละขั้นและพลิกหน้าเมื่อคลิก</li></ul></div>
+</div>
+</div></section>
+
+<section class="sec" id="perf"><div class="wrap">
+<div class="k"><span class="en">06 · Performance</span><span class="th">06 · ความเร็ว</span></div>
+<h2><span class="en">Small on purpose.</span><span class="th">ตั้งใจให้เล็ก</span></h2>
+<ul class="en">
+<li><b>No framework</b>: the page is HTML that the browser can show before any script runs.</li>
+<li><b>Self-hosted libraries</b>: the four vendor files total about 158 KB before compression and load from the same domain.</li>
+<li><b>Images</b>: <code>loading="lazy"</code> on 25 of 30 images, <code>decoding="async"</code>, one image marked <code>fetchpriority="high"</code>, and phone-sized copies through <code>srcset</code> for the hero screenshots.</li>
+<li><b>Canvas budget</b>: pixel ratio capped at 1.25 on phones and 1.6 elsewhere, fewer points on phones, and all scroll and pointer listeners are passive.</li>
+<li><b>Fonts</b>: Google Fonts with <code>preconnect</code> and <code>display=swap</code>, so text shows while fonts load.</li>
+</ul>
+<ul class="th">
+<li><b>ไม่มีเฟรมเวิร์ก</b>: หน้าเว็บเป็น HTML ที่เบราว์เซอร์แสดงได้ก่อนสคริปต์จะทำงาน</li>
+<li><b>ไลบรารีอยู่ในเว็บเอง</b>: ไฟล์ vendor 4 ไฟล์รวมราว 158 KB ก่อนบีบอัด และโหลดจากโดเมนเดียวกัน</li>
+<li><b>รูปภาพ</b>: <code>loading="lazy"</code> 25 จาก 30 รูป, <code>decoding="async"</code>, รูปหนึ่งตั้ง <code>fetchpriority="high"</code> และภาพหน้าจอใน hero มีขนาดสำหรับมือถือผ่าน <code>srcset</code></li>
+<li><b>จำกัดงานของ canvas</b>: จำกัดความละเอียดพิกเซลที่ 1.25 บนมือถือ และ 1.6 ที่อื่น, จุดน้อยลงบนมือถือ และตัวรับเหตุการณ์การเลื่อนกับเมาส์เป็นแบบ passive ทั้งหมด</li>
+<li><b>ฟอนต์</b>: Google Fonts ใช้ <code>preconnect</code> และ <code>display=swap</code> ตัวอักษรจึงขึ้นก่อนฟอนต์โหลดเสร็จ</li>
+</ul>
+<p class="note en">No speed measurements (Lighthouse or similar) are kept in the repo.</p>
+<p class="note th">ไม่พบผลวัดความเร็ว (เช่น Lighthouse) เก็บไว้ใน repo</p>
+</div></section>
+
+<section class="sec" id="seo"><div class="wrap">
+<div class="k"><span class="en">07 · SEO and sharing</span><span class="th">07 · SEO และการแชร์</span></div>
+<h2><span class="en">Ready to share, not to be indexed.</span><span class="th">พร้อมแชร์ แต่ยังไม่ให้ค้นเจอ</span></h2>
+<ul class="en">
+<li><b>Sharing</b>: a title, a meta description, Open Graph tags with a 1200×630 image, and a large Twitter card, so links look right in chat apps.</li>
+<li><b>Search engines</b>: the homepage sets <code>robots: noindex, nofollow, noarchive</code> (and <code>googlebot: noindex</code>), so it asks search engines not to list it. This page does the same.</li>
+<li><b>Structure</b>: one <code>&lt;h1&gt;</code>, section headings in <code>&lt;h2&gt;</code>, and landmarks such as <code>&lt;nav&gt;</code>, <code>&lt;main&gt;</code> and <code>&lt;footer&gt;</code>.</li>
+</ul>
+<ul class="th">
+<li><b>การแชร์</b>: มี title, meta description, แท็ก Open Graph พร้อมภาพ 1200×630 และ Twitter card แบบภาพใหญ่ ลิงก์จึงแสดงสวยในแอปแชต</li>
+<li><b>เครื่องมือค้นหา</b>: หน้าแรกตั้ง <code>robots: noindex, nofollow, noarchive</code> (และ <code>googlebot: noindex</code>) คือขอให้เครื่องมือค้นหาไม่เก็บหน้านี้ หน้านี้ก็ตั้งแบบเดียวกัน</li>
+<li><b>โครงสร้าง</b>: <code>&lt;h1&gt;</code> หนึ่งตัว หัวข้อส่วนเป็น <code>&lt;h2&gt;</code> และมี landmark อย่าง <code>&lt;nav&gt;</code>, <code>&lt;main&gt;</code> และ <code>&lt;footer&gt;</code></li>
+</ul>
+</div></section>
+
+<section class="sec" id="a11y"><div class="wrap">
+<div class="k"><span class="en">08 · Accessibility</span><span class="th">08 · การเข้าถึง</span></div>
+<h2><span class="en">Motion is optional.</span><span class="th">แอนิเมชันปิดได้</span></h2>
+<ul class="en">
+<li><b>Reduced motion</b>: with <code>prefers-reduced-motion: reduce</code>, CSS turns off animations and transitions, and the scripts skip GSAP effects, Lenis and the canvas loop (it draws one still frame).</li>
+<li><b>Keyboard</b>: a visible <code>:focus-visible</code> outline; blocks in the Verify demo are focusable, open with Enter or Space, and move with up/down buttons.</li>
+<li><b>Screen readers</b>: <code>&lt;html lang&gt;</code> follows the chosen language; decorative layers (canvas, glow, custom cursor, the big “JUNIOR”) are <code>aria-hidden</code>; toggles use <code>aria-pressed</code>; the nav and language button have labels.</li>
+<li><b>Touch</b>: mouse-only effects (custom cursor, deck tilt, lens) switch off or fall back on touch screens.</li>
+</ul>
+<ul class="th">
+<li><b>ลดการเคลื่อนไหว</b>: ถ้าเครื่องตั้ง <code>prefers-reduced-motion: reduce</code> CSS จะปิดแอนิเมชันและ transition และสคริปต์จะข้าม GSAP, Lenis และลูปของ canvas (วาดภาพนิ่งภาพเดียว)</li>
+<li><b>คีย์บอร์ด</b>: มีกรอบ <code>:focus-visible</code> ที่มองเห็นได้ บล็อกในเดโม Verify โฟกัสได้ เปิดด้วย Enter หรือ Space และย้ายด้วยปุ่มขึ้น/ลง</li>
+<li><b>โปรแกรมอ่านหน้าจอ</b>: <code>&lt;html lang&gt;</code> เปลี่ยนตามภาษาที่เลือก, ชั้นตกแต่ง (canvas, แสงเรือง, เคอร์เซอร์, คำว่า “JUNIOR” ตัวใหญ่) ตั้ง <code>aria-hidden</code>, ปุ่มเปิดปิดใช้ <code>aria-pressed</code>, เมนูและปุ่มภาษามีป้ายกำกับ</li>
+<li><b>จอสัมผัส</b>: เอฟเฟกต์ที่ใช้เมาส์ (เคอร์เซอร์, การเอียงสำรับ, เลนส์) ปิดหรือเปลี่ยนเป็นแบบอื่นบนจอสัมผัส</li>
+</ul>
+</div></section>
+
+<section class="sec" id="libs"><div class="wrap">
+<div class="k"><span class="en">09 · Libraries and tools</span><span class="th">09 · ไลบรารีและเครื่องมือ</span></div>
+<h2><span class="en">Everything the site uses, with versions.</span><span class="th">ทุกอย่างที่เว็บใช้ พร้อมเวอร์ชัน</span></h2>
+<div class="tw"><table>
+<thead><tr><th><span class="en">Name</span><span class="th">ชื่อ</span></th><th><span class="en">Version</span><span class="th">เวอร์ชัน</span></th><th><span class="en">What it does here</span><span class="th">ใช้ทำอะไร</span></th></tr></thead>
+<tbody>
+<tr><td>GSAP</td><td class="v">3.13.0</td><td><span class="en">Animation timelines, hero intro, deck movement</span><span class="th">timeline แอนิเมชัน, hero ตอนเปิดหน้า, การขยับของสำรับภาพ</span></td></tr>
+<tr><td>ScrollTrigger</td><td class="v">3.13.0</td><td><span class="en">Scroll-linked reveals, counters, the pinned BBAir sideways scroll</span><span class="th">เผยเนื้อหาตามการเลื่อน, ตัวนับ, การตรึงเรื่อง BBAir ให้เลื่อนด้านข้าง</span></td></tr>
+<tr><td>Flip (GSAP)</td><td class="v">3.13.0</td><td><span class="en">Animating the wall of sites when a category filter changes</span><span class="th">แอนิเมชันกำแพงเว็บตอนเปลี่ยนหมวด</span></td></tr>
+<tr><td>Lenis</td><td class="v">1.3.4</td><td><span class="en">Smooth scrolling</span><span class="th">เลื่อนหน้าแบบนุ่ม</span></td></tr>
+<tr><td>Google Fonts</td><td class="v">—</td><td><span class="en">Space Grotesk, IBM Plex Sans, Bai Jamjuree, JetBrains Mono. Served by Google, so there is no version number in the repo.</span><span class="th">Space Grotesk, IBM Plex Sans, Bai Jamjuree, JetBrains Mono เสิร์ฟจาก Google จึงไม่มีเลขเวอร์ชันใน repo</span></td></tr>
+<tr><td>GitHub Pages</td><td class="v">—</td><td><span class="en">Hosting, from branch <code>main</code></span><span class="th">โฮสต์เว็บ จาก branch <code>main</code></span></td></tr>
+<tr><td>Masu <span class="mut">(/masu/)</span></td><td class="v">—</td><td><span class="en">Built output of a separate app: Vite, <code>vite-plugin-pwa</code> with a Workbox service worker, and Cloudflare Web Analytics on that path only. Versions are not recorded in the built files. The homepage itself has no analytics script.</span><span class="th">ไฟล์ที่ build แล้วของแอปอีกตัว: Vite, <code>vite-plugin-pwa</code> กับ service worker ที่สร้างด้วย Workbox และ Cloudflare Web Analytics เฉพาะ path นี้ ไม่พบเลขเวอร์ชันในไฟล์ที่ build แล้ว หน้าแรกไม่มีสคริปต์ analytics</span></td></tr>
+</tbody></table></div>
+<p class="note en">Versions come from the banner or version string inside each file in <code>assets/vendor/</code>.</p>
+<p class="note th">เลขเวอร์ชันอ่านจากหัวไฟล์หรือค่าเวอร์ชันในไฟล์แต่ละตัวใน <code>assets/vendor/</code></p>
+</div></section>
+
+<section class="sec" id="mokhwan"><div class="wrap">
+<div class="k"><span class="en">10 · Mokhwan</span><span class="th">10 · Mokhwan</span></div>
+<h2><span class="en">A smoke model with three.js.</span><span class="th">แบบจำลองควันด้วย three.js</span></h2>
+<p class="lead"><span class="en">Mokhwan simulates how PM2.5 smoke from open burning spreads across northern Thailand. It lives in its own public repo, <code>JRChanakarn/mokhwan</code>, and is served at <a href="../mokhwan/" style="color:var(--a1)">/mokhwan/</a>. Unlike this site, it has a real build.</span><span class="th">Mokhwan จำลองการฟุ้งกระจายของควัน PM2.5 จากการเผาในที่โล่งในภาคเหนือของไทย อยู่ใน repo สาธารณะแยก <code>JRChanakarn/mokhwan</code> และเสิร์ฟที่ <a href="../mokhwan/" style="color:var(--a1)">/mokhwan/</a> ต่างจากเว็บนี้ตรงที่มีขั้นตอน build จริง</span></p>
+<div class="grid2">
+<div class="card"><span class="tag"><span class="en">Structure</span><span class="th">โครงสร้าง</span></span>
+<ul class="en"><li>npm workspaces with two parts: <code>packages/engine</code> (<code>mokhwan-engine</code> 0.1.0) and <code>app</code>.</li><li>The engine is plain TypeScript with no dependencies and no DOM or network access, so it runs in Node, a Web Worker or a browser.</li><li>The app is vanilla JS with no UI framework. It runs the engine in a Web Worker (Vite <code>?worker</code>) and falls back to the main thread if the worker dies.</li></ul>
+<ul class="th"><li>npm workspaces สองส่วน: <code>packages/engine</code> (<code>mokhwan-engine</code> 0.1.0) และ <code>app</code></li><li>เอนจินเป็น TypeScript ล้วน ไม่มี dependency ไม่แตะ DOM หรือเน็ต จึงรันได้ทั้งใน Node, Web Worker และเบราว์เซอร์</li><li>แอปเป็น JavaScript ล้วน ไม่มีเฟรมเวิร์ก UI รันเอนจินใน Web Worker (<code>?worker</code> ของ Vite) และถ้าเวิร์กเกอร์ล่มจะไปคำนวณบนเธรดหลักแทน</li></ul></div>
+<div class="card"><span class="tag"><span class="en">Models</span><span class="th">แบบจำลอง</span></span>
+<ul class="en"><li><code>gauss</code>: a screening-level Gaussian plume on flat ground, fast enough to update while you drag a slider.</li><li><code>puff</code>: Lagrangian puffs that move through a 2D wind field bent by the terrain, using an elevation grid.</li></ul>
+<ul class="th"><li><code>gauss</code>: Gaussian plume ระดับคัดกรองบนพื้นราบ เร็วพอจะคำนวณใหม่ขณะลากสไลเดอร์</li><li><code>puff</code>: Lagrangian puff ที่เคลื่อนไปในสนามลม 2 มิติที่ภูมิประเทศเบนแล้ว โดยใช้กริดความสูงของพื้นที่</li></ul>
+<p class="en mut">Its README says the model has not yet been checked against real measurements.</p><p class="th mut">README ของโปรเจกต์ระบุว่ายังไม่เคยตรวจสอบเทียบกับค่าตรวจวัดจริง</p></div>
+<div class="card"><span class="tag">three.js</span>
+<ul class="en"><li>Default 3D view: a terrain mesh built from elevation tiles, and the smoke drawn by raymarching through a <code>Data3DTexture</code> in a GLSL3 shader.</li><li>Each ray stops at the ground, so mountains really hide the smoke behind them.</li><li>Needs WebGL2, and is loaded with a dynamic <code>import()</code> only when you press 3D, so three.js is not in the first download.</li></ul>
+<ul class="th"><li>มุมมอง 3D หลัก: เมชภูมิประเทศสร้างจากไทล์ความสูง และวาดควันด้วยการ raymarch ผ่าน <code>Data3DTexture</code> ใน shader GLSL3</li><li>รังสีแต่ละเส้นหยุดที่ผิวดิน ภูเขาจึงบังควันที่อยู่ด้านหลังได้จริง</li><li>ต้องใช้ WebGL2 และโหลดด้วย <code>import()</code> เฉพาะตอนกดปุ่ม 3D three.js จึงไม่อยู่ในไฟล์ที่โหลดครั้งแรก</li></ul></div>
+<div class="card"><span class="tag"><span class="en">Maps and data</span><span class="th">แผนที่และข้อมูล</span></span>
+<ul class="en"><li>2D map: Leaflet with its canvas renderer, contours from d3.</li><li>Fallback 3D: MapLibre GL (terrain, extrusions, hillshade), also loaded on demand.</li><li>Outside services called from the code: Open-Meteo (weather and air quality), AWS Terrain Tiles (elevation), OpenStreetMap tiles, Nominatim (place search), Overpass API, RainViewer, NASA GIBS and Esri map tiles.</li></ul>
+<ul class="th"><li>แผนที่ 2D: Leaflet แบบวาดบน canvas เส้นชั้นความเข้มข้นจาก d3</li><li>3D สำรอง: MapLibre GL (ภูมิประเทศ, แท่งยกสูง, เงาภูเขา) โหลดเมื่อใช้เหมือนกัน</li><li>บริการภายนอกที่โค้ดเรียก: Open-Meteo (อากาศและคุณภาพอากาศ), AWS Terrain Tiles (ความสูง), ไทล์ OpenStreetMap, Nominatim (ค้นหาสถานที่), Overpass API, RainViewer, NASA GIBS และไทล์แผนที่ของ Esri</li></ul></div>
+<div class="card"><span class="tag"><span class="en">Language</span><span class="th">ภาษา</span></span>
+<p class="en">Thai by default. <code>?lang=en</code> in the link or a saved choice switches to English. Strings in code are pairs like <code>tr("English", "ไทย")</code>; fixed text in the HTML is translated from a dictionary at start-up. Switching reloads the page. This is a different system from the span pair used on this site.</p>
+<p class="th">ค่าเริ่มต้นเป็นไทย ใส่ <code>?lang=en</code> ในลิงก์หรือเคยเลือกไว้จะเป็นอังกฤษ ข้อความในโค้ดเป็นคู่แบบ <code>tr("English", "ไทย")</code> ส่วนข้อความคงที่ใน HTML แปลจากพจนานุกรมตอนเปิดหน้า สลับภาษาแล้วโหลดหน้าใหม่ เป็นคนละระบบกับ span คู่ที่เว็บนี้ใช้</p></div>
+<div class="card"><span class="tag"><span class="en">Build, test, deploy</span><span class="th">build, test, deploy</span></span>
+<ul class="en"><li>Vite builds the app with <code>base: './'</code>, so every asset path is relative and works under <code>/mokhwan/</code>.</li><li>GitHub Actions on every push to <code>main</code>: Node 22, <code>npm ci</code>, build, then deploy to Pages.</li><li>Tests: Vitest for units and golden results, and a Playwright smoke test that blocks the real network.</li></ul>
+<ul class="th"><li>Vite build แอปด้วย <code>base: './'</code> path ของไฟล์ทั้งหมดจึงเป็นแบบ relative และใช้ได้ใต้ <code>/mokhwan/</code></li><li>GitHub Actions ทำงานทุกครั้งที่ push เข้า <code>main</code>: Node 22, <code>npm ci</code>, build แล้ว deploy ขึ้น Pages</li><li>เทสต์: Vitest สำหรับหน่วยย่อยและผลลัพธ์อ้างอิง และ smoke test ด้วย Playwright ที่ปิดการต่อเน็ตจริง</li></ul></div>
+</div>
+<div class="tw"><table>
+<thead><tr><th><span class="en">Mokhwan package</span><span class="th">แพ็กเกจของ Mokhwan</span></th><th><span class="en">Version</span><span class="th">เวอร์ชัน</span></th><th><span class="en">Use</span><span class="th">ใช้ทำอะไร</span></th></tr></thead>
+<tbody>
+<tr><td>three</td><td class="v">0.186.0</td><td><span class="en">3D terrain and smoke volume</span><span class="th">ภูมิประเทศ 3D และก้อนควัน</span></td></tr>
+<tr><td>maplibre-gl</td><td class="v">4.7.1</td><td><span class="en">Fallback 3D map</span><span class="th">แผนที่ 3D สำรอง</span></td></tr>
+<tr><td>leaflet</td><td class="v">1.9.4</td><td><span class="en">2D map</span><span class="th">แผนที่ 2D</span></td></tr>
+<tr><td>d3</td><td class="v">7.9.0</td><td><span class="en">Contour lines on the 2D map</span><span class="th">เส้นชั้นความเข้มข้นบนแผนที่ 2D</span></td></tr>
+<tr><td>vite</td><td class="v">6.0.7</td><td><span class="en">Dev server and build</span><span class="th">เซิร์ฟเวอร์ตอนพัฒนาและ build</span></td></tr>
+<tr><td>vite-plugin-singlefile</td><td class="v">2.1.0</td><td><span class="en">Optional single-file build config</span><span class="th">ตั้งค่า build เป็นไฟล์เดียว (ทางเลือก)</span></td></tr>
+<tr><td>typescript</td><td class="v">5.7.3</td><td><span class="en">Engine source and type checks</span><span class="th">ซอร์สของเอนจินและตรวจชนิดข้อมูล</span></td></tr>
+<tr><td>vitest</td><td class="v">3.0.5</td><td><span class="en">Unit and golden tests</span><span class="th">เทสต์หน่วยย่อยและผลลัพธ์อ้างอิง</span></td></tr>
+<tr><td>playwright-core</td><td class="v">1.49.1</td><td><span class="en">Smoke test in a real Chrome</span><span class="th">smoke test ใน Chrome จริง</span></td></tr>
+</tbody></table></div>
+<p class="note en">Versions are the installed ones in Mokhwan’s <code>package-lock.json</code>. Deskbit and Portbit are also separate repos; their code is not covered here.</p>
+<p class="note th">เลขเวอร์ชันคือที่ติดตั้งจริงตาม <code>package-lock.json</code> ของ Mokhwan ส่วน Deskbit และ Portbit ก็เป็น repo แยกเหมือนกัน หน้านี้ไม่ได้อธิบายโค้ดของสองตัวนั้น</p>
+</div></section>
+
+<section class="sec" id="notfound"><div class="wrap">
+<div class="k"><span class="en">11 · Not in the code</span><span class="th">11 · สิ่งที่ไม่พบในโค้ด</span></div>
+<h2><span class="en">What this repo does not have.</span><span class="th">สิ่งที่ repo นี้ไม่มี</span></h2>
+<ul class="nf en">
+<li>No build tool, bundler or <code>package.json</code>.</li>
+<li>No tests and no CI workflow (<code>.github/</code> does not exist).</li>
+<li>No <code>robots.txt</code>, <code>sitemap.xml</code>, canonical link or structured data (JSON-LD).</li>
+<li>No service worker or analytics on the homepage.</li>
+<li>No speed or accessibility audit results saved in the repo.</li>
+</ul>
+<ul class="nf th">
+<li>ไม่มีเครื่องมือ build, bundler หรือ <code>package.json</code></li>
+<li>ไม่มีเทสต์และไม่มี CI workflow (ไม่มีโฟลเดอร์ <code>.github/</code>)</li>
+<li>ไม่มี <code>robots.txt</code>, <code>sitemap.xml</code>, canonical link หรือ structured data (JSON-LD)</li>
+<li>หน้าแรกไม่มี service worker และไม่มี analytics</li>
+<li>ไม่มีผลตรวจความเร็วหรือการเข้าถึงเก็บไว้ใน repo</li>
+</ul>
+<p class="note en">This page itself is one HTML file with inline CSS and the same language script as the homepage. It loads no animation libraries.</p>
+<p class="note th">หน้านี้เองเป็นไฟล์ HTML ไฟล์เดียว มี CSS ในไฟล์ และใช้สคริปต์สลับภาษาตัวเดียวกับหน้าแรก ไม่โหลดไลบรารีแอนิเมชัน</p>
+</div></section>
+
+<footer class="ctv" id="contact"><div class="wrap">
+<div class="c2g">
+<div><h4><span class="en">Talk</span><span class="th">คุยกัน</span></h4><a href="mailto:jrchanakarn@gmail.com"><span class="en">Email ↗</span><span class="th">อีเมล ↗</span></a></div>
+<div><h4><span class="en">Elsewhere</span><span class="th">ช่องทางอื่น</span></h4><a href="https://github.com/JRChanakarn" target="_blank" rel="noopener">GitHub ↗</a><a href="https://www.linkedin.com/in/chanakarn-prasansuk-251754306" target="_blank" rel="noopener">LinkedIn ↗</a></div>
+<div><h4><span class="en">Files</span><span class="th">ไฟล์</span></h4><a class="en" href="../assets/files/Resume_Chanakarn_EN_2026.pdf" download>Résumé · PDF ↓</a><a class="th" href="../assets/files/Resume_Chanakarn_TH_2026.pdf" download>เรซูเม่ · PDF ↓</a></div>
+<div><h4><span class="en">Site</span><span class="th">เว็บนี้</span></h4><a href="../"><span class="en">Home</span><span class="th">หน้าแรก</span></a><a href="../#work"><span class="en">20 live sites</span><span class="th">20 เว็บ</span></a><a href="#top" onclick="scrollTo({top:0});return false"><span class="en">Back to top ↑</span><span class="th">กลับขึ้นบน ↑</span></a></div>
+</div>
+<div class="foot"><span>© 2026 Chanakarn Prasansuk</span><span><span class="en">Hand-built with GSAP and Lenis</span><span class="th">เขียนเอง · GSAP · Lenis</span></span></div></div></footer>
+</main>
+<script>(function(){var h=document.documentElement,b=document.getElementById('lang');h.classList.add('js');
+function set(l){h.lang=l;b.textContent=l==='en'?'ไทย':'EN';try{localStorage.setItem('lang',l)}catch(e){}}
+var s=null;try{s=localStorage.getItem('lang')}catch(e){}set(s||((navigator.language||'').indexOf('th')===0?'th':'en'));
+b.addEventListener('click',function(){set(h.lang==='en'?'th':'en')});})();</script>
+</body></html>
